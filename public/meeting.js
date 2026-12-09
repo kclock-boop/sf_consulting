@@ -104,6 +104,42 @@ window.addEventListener('hashchange', () => openAgenda(location.hash.slice(1)));
 filterAgenda();
 openAgenda(location.hash.slice(1));
 
+function setupMeetingChecklist() {
+  const round = document.querySelector('.meeting-picker')?.dataset.meeting;
+  if (!round) return;
+
+  const keyPrefix = 'sgservo:meeting-checks:' + round + ':';
+  const checklist = [...document.querySelectorAll('.agenda-callout input[data-check-key]')].map((checkbox) => ({
+    checkbox,
+    key: keyPrefix + checkbox.dataset.checkKey,
+  }));
+
+  function restoreChecks() {
+    try {
+      for (const { checkbox, key } of checklist) {
+        checkbox.checked = localStorage.getItem(key) === '1';
+      }
+    } catch {
+      // The checklist still works on the current page if storage is unavailable.
+    }
+  }
+
+  for (const { checkbox, key } of checklist) {
+    checkbox.addEventListener('change', () => {
+      try {
+        localStorage.setItem(key, checkbox.checked ? '1' : '0');
+      } catch {
+        // Leave the current check state in place.
+      }
+    });
+  }
+
+  restoreChecks();
+  window.addEventListener('pageshow', restoreChecks);
+}
+
+setupMeetingChecklist();
+
 const carol = document.querySelector('#christmas-audio');
 const carolPlay = document.querySelector('#carol-play');
 const carolError = document.querySelector('#carol-error');
