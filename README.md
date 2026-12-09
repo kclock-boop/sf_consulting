@@ -38,13 +38,16 @@
 1. 기존 회차 페이지를 같은 폴더의 `meeting-03.html`로 복사하고, 문서 제목·설명, 회차·일자, 안건 본문과 바로가기 선택지, 사이드바와 하단 문구를 해당 회의자료로 바꿉니다.
 2. 새 페이지의 메뉴에서 `data-meeting="03"`을 지정하고, `data-meeting-label` 요소에 해당 회차 이름을 적습니다. 공통 `meeting-menu.js`는 페이지에 포함합니다.
 3. `public/meeting-menu.js`의 `meetings` 배열에 `{ id: '03', label: '3차 회의', path: 'meeting-03.html' }`처럼 추가합니다. 등록 순서대로 모든 회차 페이지에서 같은 메뉴가 표시되며, 현재 보고 있는 회차를 강조합니다.
-4. 각 회차의 화면과 인쇄를 확인한 뒤 `main`에 푸시합니다. 사이트 첫 화면은 1차 킥오프 자료로 유지됩니다.
+4. 각 회차의 화면과 인쇄를 확인한 뒤 아래 검토·배포 순서에 따라 반영합니다. 사이트 첫 화면은 1차 킥오프 자료로 유지됩니다.
 
 ## GitHub와 Netlify
 
-1. [sf_consulting](https://github.com/kclock-boop/sf_consulting) 저장소의 루트에 이 폴더의 `public/`, `netlify.toml`, `README.md`를 반영합니다. 기존 파일이 있으면 변경 사항을 검토한 뒤 병합합니다.
-2. Netlify에서 **Add new project → Import an existing project → GitHub**로 이동해 `kclock-boop/sf_consulting`과 배포할 브랜치를 선택합니다.
-3. 빌드 명령은 비워 두고 게시 디렉터리는 `public`을 사용합니다. `netlify.toml`에 게시 디렉터리가 설정되어 있습니다.
-4. 배포 URL을 열어 안건 펼치기, 검색과 인쇄를 확인합니다. 게시 대상 파일은 `public/` 안에 두고, 회사 원본 신청서·전문가 등록서·현장 증빙은 별도 경로에서 관리합니다.
+[GitHub 저장소](https://github.com/kclock-boop/sf_consulting)와 [Netlify 운영 사이트](https://sgservo.netlify.app/)는 이미 연결되어 있습니다. Netlify는 `main` 브랜치의 `public/`을 게시합니다.
 
-[Netlify Git 저장소 연동 안내](https://docs.netlify.com/start/quickstarts/deploy-from-repository/)
+1. 검토용 브랜치에서 수정하고, 로컬 HTTP 서버에서 `public/`을 열어 PC·모바일 화면과 주요 동작을 확인합니다. 회의자료를 수정할 때는 해당 회차의 안건 펼치기, 체크 상태 저장, 검색, 인쇄를 확인합니다.
+2. 중간 변경사항을 GitHub에 올릴 때 커밋 메시지에 `[skip netlify]`를 붙입니다. 검토를 위한 PR을 열 경우 제목에도 같은 표시를 붙입니다.
+3. 검토를 마친 변경사항을 운영 브랜치 `main`에 한 번에 반영합니다. 최종 병합 커밋 메시지에는 `[skip netlify]`를 넣지 않습니다. 배포 완료 후 운영 주소에서 변경사항을 확인합니다.
+
+게시 대상 파일은 `public/` 안에 두고, 회사 원본 신청서·전문가 등록서·현장 증빙은 별도 경로에서 관리합니다.
+
+[Netlify 중간 배포 건너뛰기 안내](https://docs.netlify.com/deploy/manage-deploys/manage-deploys-overview/#skip-a-deploy)
