@@ -386,6 +386,16 @@ button, select { cursor: pointer; }
   break-inside: avoid;
 }
 .agenda-callout-title { display: block; margin-block-end: 4px; color: #63450d; font-weight: 900; }
+.agenda-check-list { padding-inline-start: 0; list-style: none; }
+.agenda-check-item { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 10px; }
+label.agenda-check-item, .agenda-check-item label { cursor: pointer; }
+.agenda-check-item input {
+  inline-size: 20px;
+  block-size: 20px;
+  margin: .23em 0 0;
+  accent-color: var(--teal);
+  cursor: pointer;
+}
 .running-order { display: grid; }
 .running-order div { display: grid; grid-template-columns: 57px minmax(0, 1fr); gap: 9px; padding-block: 8px; border-top: 1px solid #e2eaed; }
 .running-order dt { color: var(--teal); font-weight: 850; }
