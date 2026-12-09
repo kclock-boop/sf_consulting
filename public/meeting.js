@@ -1,4 +1,5 @@
 const items = [...document.querySelectorAll('.agenda-item')];
+const agendaGroup = 'meeting-agenda';
 const search = document.querySelector('#agenda-search');
 const jump = document.querySelector('#agenda-jump');
 const count = document.querySelector('#agenda-count');
@@ -46,7 +47,10 @@ function goToMeetingSection(hash) {
   }
 }
 
-items.forEach((item) => { item.open = false; });
+items.forEach((item) => {
+  item.open = false;
+  item.setAttribute('name', agendaGroup);
+});
 document.querySelector('.toolbar').hidden = false;
 search.addEventListener('input', filterAgenda);
 jump.addEventListener('change', () => {
@@ -70,11 +74,17 @@ let printState;
 window.addEventListener('beforeprint', () => {
   if (printState) return;
   printState = items.map((item) => item.open);
-  items.forEach((item) => { item.open = true; });
+  items.forEach((item) => {
+    item.removeAttribute('name');
+    item.open = true;
+  });
 });
 window.addEventListener('afterprint', () => {
   if (!printState) return;
-  items.forEach((item, index) => { item.open = printState[index]; });
+  items.forEach((item, index) => {
+    item.open = printState[index];
+    item.setAttribute('name', agendaGroup);
+  });
   printState = undefined;
 });
 document.querySelector('#print').addEventListener('click', () => window.print());
