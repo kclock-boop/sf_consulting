@@ -1,6 +1,7 @@
 (() => {
   const meetings = [
     { id: '01', label: '1차 킥오프', path: 'index.html' },
+    { id: '02', label: '2차 현장진단', path: 'meeting-02.html' },
   ];
 
   const picker = document.querySelector('.meeting-picker');

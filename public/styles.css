@@ -67,7 +67,7 @@ button, select { cursor: pointer; }
 .button.primary { color: #0b3938; background: #a4eed5; }
 .button.primary:hover { background: #c2f7e7; }
 .button.primary span { font-size: 17px; line-height: 1; }
-.hero time { color: #edf6fa; font-size: 14px; font-weight: 800; letter-spacing: .01em; white-space: nowrap; }
+.hero time, .hero-status { color: #edf6fa; font-size: 14px; font-weight: 800; letter-spacing: .01em; white-space: nowrap; }
 .hero time span { margin-left: 4px; font-size: 13px; color: #c4d7e1; }
 
 .toolbar { position: relative; display: grid; grid-template-columns: 1fr 178px auto; gap: 10px; padding-block: 21px; border-bottom: 1px solid var(--line); }
@@ -129,6 +129,7 @@ button, select { cursor: pointer; }
 .schedule-table :is(th, td):last-child { text-align: center; white-space: nowrap; }
 .schedule-table th:first-child { white-space: nowrap; }
 .schedule-table tfoot th { white-space: normal; }
+.diagnostic-table :is(th, td):last-child { text-align: left; white-space: normal; }
 
 .sidebar { display: grid; align-content: start; gap: 13px; margin-top: 51px; }
 .decisions-card { color: white; border-radius: 12px; padding: 22px; background: linear-gradient(140deg, #122e44, #164655); box-shadow: 0 5px 13px #10283a14; }
@@ -173,7 +174,7 @@ button, select { cursor: pointer; }
   .hero h1 { font-size: clamp(31px, 9vw, 49px); margin-top: 12px; }
   .hero-description { font-size: 14px; margin-top: 14px; }
   .hero-actions { margin-top: 17px; gap: 9px 14px; }
-  .hero time { font-size: 13px; }
+  .hero time, .hero-status { font-size: 13px; }
   .toolbar { grid-template-columns: minmax(0, 1fr) auto; padding-block: 14px; gap: 8px; }
   .search { grid-column: 1 / -1; }
   .meeting-layout { grid-template-columns: minmax(0, 1fr); padding-block: 20px; }
@@ -196,7 +197,7 @@ button, select { cursor: pointer; }
   .masthead { background: white; }
   .masthead-inner { display: flex; min-height: 0; padding-bottom: 3mm; }
   .brand-mark, .hero-media, .hero::after, .hero .eyebrow span, .hero .button, .masthead-link, .meeting-nav, .toolbar, .sidebar, #agenda-count, .no-results, .chevron, .footer a, .skip { display: none !important; }
-  .hero, .hero-description, .hero .eyebrow, .hero time, .hero time span, .hero h1 strong { color: var(--ink); background: white; }
+  .hero, .hero-description, .hero .eyebrow, .hero time, .hero time span, .hero-status, .hero h1 strong { color: var(--ink); background: white; }
   .hero-inner { min-height: 0; padding-block: 4mm 2mm; }
   .hero-copy { width: 100%; }
   .hero h1 { font-size: 25pt; margin-top: 2mm; }
