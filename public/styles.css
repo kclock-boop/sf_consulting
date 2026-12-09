@@ -61,10 +61,8 @@ button, select { cursor: pointer; }
 .button.primary { color: #fff; background: var(--teal); }
 .button.primary:hover { background: #084c45; }
 .button.primary span { font-size: 17px; line-height: 1; }
-.button.facilitator-link { border-color: #abc8c1; color: var(--teal); background: #fff; }
-.button.facilitator-link:hover { border-color: #7ba5a2; background: #eef8f5; }
-.hero time, .hero-status { border: 1px solid #d5e4e9; border-radius: 7px; padding: 6px 10px; color: #254455; background: #ffffffd9; font-size: 13px; font-weight: 800; white-space: nowrap; }
-.hero time span { margin-left: 4px; font-size: 13px; color: var(--muted); }
+.hero-status { border: 1px solid #d5e4e9; border-radius: 7px; padding: 6px 10px; color: #254455; background: #ffffffd9; font-size: 13px; font-weight: 800; white-space: nowrap; }
+.print-meeting-date { display: none; }
 .carol-jump { display: none; color: var(--teal); font-size: 13px; font-weight: 800; text-underline-offset: 3px; }
 
 .section-nav { position: relative; z-index: 2; margin-block: 18px; }
@@ -356,8 +354,8 @@ button, select { cursor: pointer; }
   .hero h1 { font-size: clamp(31px, 8.5vw, 49px); margin-top: 10px; }
   .hero-description { font-size: 14px; margin-top: 14px; }
   .hero-actions { margin-top: 14px; gap: 8px; }
-  .hero time, .hero-status { font-size: 13px; }
   .carol-jump { display: inline-block; padding: 6px 3px; }
+  .hero-copy > .carol-jump { margin-top: 9px; }
   .toolbar { grid-template-columns: minmax(0, 1fr) auto; margin-top: 12px; }
   .search { grid-column: 1 / -1; }
   .meeting-layout { grid-template-columns: minmax(0, 1fr); padding-block: 17px 22px; }
@@ -392,7 +390,7 @@ button, select { cursor: pointer; }
   .masthead-inner { display: flex; min-height: 0; padding-bottom: 3mm; }
   .brand img { width: 26mm; }
   .hero-art, .hero .eyebrow span, .hero .button, .carol-jump, .masthead-link, .meeting-nav, .section-nav, .toolbar, .sidebar, #agenda-count, .no-results, .agenda-action, .footer a, .skip { display: none !important; }
-  .hero, .hero-description, .hero .eyebrow, .hero time, .hero time span, .hero-status, .hero h1 strong { color: var(--ink); background: white; }
+  .hero, .hero-description, .hero .eyebrow, .hero-status, .hero h1 strong { color: var(--ink); background: white; }
   .hero-inner { display: block; min-height: 0; padding-block: 4mm 2mm; }
   .hero-copy { max-inline-size: 100%; }
   .hero h1 { font-size: 25pt; margin-top: 2mm; }
@@ -400,7 +398,8 @@ button, select { cursor: pointer; }
   .hero h1 strong { margin-left: .25em; }
   .hero-consultants { margin-top: 1.5mm; font-size: 9pt; }
   .hero-description, .hero-actions { margin-top: 2mm; }
-  .hero time, .hero-status { border: 0; padding: 0; }
+  .hero-status { border: 0; padding: 0; }
+  .print-meeting-date { display: block; margin-top: 2mm; font-weight: 800; }
   .hero-description { font-size: 10pt; max-width: none; }
   .meeting-layout { display: block; padding-block: 3mm; }
   .section-heading h2 { font-size: 15pt; }
