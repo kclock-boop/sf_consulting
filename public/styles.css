@@ -189,18 +189,16 @@ button, select { cursor: pointer; }
   justify-content: center;
   min-height: 44px;
   padding: 8px 9px;
-  border-color: #161616;
+  border-color: var(--menu-state-fill, #161616);
   border-radius: 999px;
-  background: #111;
+  background: var(--menu-state-fill, #111);
   color: #fff;
   text-align: center;
   font-size: 14px;
 }
-.section-nav-compact :is(.site-menu > summary, .section-nav-inner > a):hover,
-.section-nav-compact .site-menu[open] > summary {
-  border-color: #444;
-  background: #292929;
-  color: #fff;
+.section-nav-compact .site-menu[open] > summary { --menu-state-fill: var(--edge-accent); }
+@media (hover: hover) {
+  .section-nav-compact :is(.site-menu > summary, .section-nav-inner > a):hover { --menu-state-fill: var(--edge-accent); }
 }
 .section-nav-compact .site-menu-icon { display: none; }
 .section-nav-compact .site-menu > summary::after { flex: none; margin-bottom: 3px; color: currentColor; }
