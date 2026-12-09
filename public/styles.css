@@ -49,6 +49,15 @@ button, select { cursor: pointer; }
 .hero-art::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #f7fbfc 44%, rgb(247 251 252 / 92%) 49%, rgb(247 251 252 / 35%) 63%, transparent 74%); }
 .hero-inner { display: flex; align-items: center; min-height: 330px; padding-block: 26px; }
 .hero-copy { max-inline-size: min(100%, 560px); }
+.hero-winter { background: #eaf5ff; }
+.hero-winter .hero-inner { min-height: 384px; }
+.hero-winter .hero-art img {
+  width: clamp(590px, 64%, 1120px);
+  mask-image: linear-gradient(90deg, transparent, #000 13%);
+}
+.hero-winter .hero-art::after {
+  background: linear-gradient(90deg, #eaf5ff 29%, rgb(234 245 255 / 96%) 36%, rgb(234 245 255 / 68%) 45%, transparent 57%);
+}
 .eyebrow, .marker { display: flex; align-items: center; gap: 9px; color: var(--teal); font-size: 13px; font-weight: 800; letter-spacing: .02em; }
 .eyebrow span, .marker span { width: 7px; height: 7px; border-radius: 2px; background: #278c7d; box-shadow: 0 0 0 4px #bce7da; }
 .hero h1 { margin-top: 9px; font-size: clamp(34px, 4.1vw, 62px); line-height: 1.07; letter-spacing: -.075em; font-weight: 750; }
@@ -234,6 +243,7 @@ button, select { cursor: pointer; }
   .decisions-card, .snapshot { padding: 16px; }
   .hero-copy { max-inline-size: min(68%, 480px); }
   .hero-art::after { background: linear-gradient(90deg, #f7fbfc 44%, rgb(247 251 252 / 94%) 56%, rgb(247 251 252 / 64%) 71%, transparent 92%); }
+  .hero-winter .hero-art::after { background: linear-gradient(90deg, #eaf5ff 27%, rgb(234 245 255 / 96%) 41%, rgb(234 245 255 / 75%) 56%, transparent 76%); }
 }
 
 @media (max-width: 650px) {
@@ -247,6 +257,9 @@ button, select { cursor: pointer; }
   .hero-copy { max-inline-size: 100%; }
   .hero-art img { right: auto; left: 50%; transform: translateX(-74%); }
   .hero-art::after { background: linear-gradient(180deg, #f7fbfc 22%, rgb(247 251 252 / 94%) 53%, rgb(247 251 252 / 85%) 64%, rgb(247 251 252 / 25%) 84%, transparent); }
+  .hero-winter .hero-inner { min-height: 0; padding-bottom: 156px; }
+  .hero-winter .hero-art img { right: auto; left: 0; width: max(100%, 520px); transform: none; mask-image: none; }
+  .hero-winter .hero-art::after { background: linear-gradient(180deg, #eaf5ff 25%, rgb(234 245 255 / 92%) 52%, rgb(234 245 255 / 70%) 64%, transparent 83%); }
   .hero h1 { font-size: clamp(31px, 8.5vw, 49px); margin-top: 10px; }
   .hero-description { font-size: 14px; margin-top: 14px; }
   .hero-actions { margin-top: 14px; gap: 8px; }
@@ -283,6 +296,7 @@ button, select { cursor: pointer; }
   .hero-art, .hero .eyebrow span, .hero .button, .carol-jump, .masthead-link, .meeting-nav, .section-nav, .toolbar, .sidebar, #agenda-count, .no-results, .agenda-action, .footer a, .skip { display: none !important; }
   .hero, .hero-description, .hero .eyebrow, .hero time, .hero time span, .hero-status, .hero h1 strong { color: var(--ink); background: white; }
   .hero-inner { display: block; min-height: 0; padding-block: 4mm 2mm; }
+  .hero-winter .hero-inner { min-height: 0; padding-bottom: 2mm; }
   .hero-copy { max-inline-size: 100%; }
   .hero h1 { font-size: 25pt; margin-top: 2mm; }
   .hero h1 br { display: none; }
