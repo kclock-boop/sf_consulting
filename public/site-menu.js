@@ -1,0 +1,154 @@
+(() => {
+  const nav = document.querySelector('.section-nav-inner');
+  if (!nav) return;
+
+  const journalLinks = (first, last) => Array.from({ length: last - first + 1 }, (_, index) => {
+    const round = first + index;
+    return [`${round}회차`, `resources.html#journal-${String(round).padStart(2, '0')}`];
+  });
+
+  const menus = [
+    {
+      label: '컨설팅 회의',
+      description: '회차별 안건과 현장 진행 자료를 확인합니다.',
+      groups: [
+        ['1회차 · 착수 안내', [
+          ['참석자 소개', './#kickoff'],
+          ['기업소개', './#company'],
+          ['스마트공장 컨설팅 신청 목적', './#purpose'],
+          ['경남형 스마트공장 컨설팅 이해', './#program'],
+          ['SG서보 컨설팅 수행계획', './#schedule'],
+        ]],
+        ['1회차 · 현장과 마무리', [
+          ['현장순회', './#diagnosis'],
+          ['토론 및 Q&A', './#decisions'],
+          ['수행결과(1회차)', './#results'],
+        ]],
+        ['회의자료', [
+          ['1회차 안건 전체', './#agenda'],
+          ['1차 착수회의 진행 대본', 'kickoff-script.html'],
+          ['2차 현장진단 초안', 'meeting-02.html#agenda'],
+        ]],
+      ],
+    },
+    {
+      label: '스마트공장 자료실',
+      description: '지원사업 공고와 스마트제조 관련 자료를 모았습니다.',
+      groups: [
+        ['스마트공장', [
+          ['스마트공장 자료실', 'resources.html#library'],
+          ['스마트공장 사업관리시스템', 'https://www.smart-factory.kr/'],
+          ['경남테크노파크 스마트공장 공고', 'https://www.gntp.or.kr/biz/smartFactory'],
+        ]],
+        ['AX·DX', [
+          ['AX·DX 자료실', 'resources.html#ax-dx'],
+          ['중소제조 피지컬 AI 확산 전략', 'https://www.mss.go.kr/site/smba/ex/bbs/View.do?bcIdx=1072107&cbIdx=86&parentSeq=1072107'],
+        ]],
+      ],
+    },
+    {
+      label: '기업 요청사항',
+      description: '신청서 검토 항목과 수요기업 준비자료를 확인합니다.',
+      groups: [
+        ['신청서 검토', [
+          ['신청서 검토 항목', 'resources.html#requests'],
+          ['스마트공장 컨설팅 신청 목적', './#purpose'],
+        ]],
+        ['자료 준비 및 제공', [
+          ['1회차 수요기업 준비사항', './#prep'],
+          ['자료 제공 범위·기한 협의', './#decisions'],
+          ['2회차 수요기업 준비사항', 'meeting-02.html#prep'],
+        ]],
+      ],
+    },
+    {
+      label: '구축 사례',
+      description: '가공공정 관리와 LOT 추적 사례를 살펴봅니다.',
+      groups: [
+        ['공개 구축 사례', [
+          ['구축 사례 전체', 'resources.html#cases'],
+          ['DST · 가공공정과 생산관리', 'resources.html#case-dst'],
+          ['바이오닷 · LOT 추적', 'resources.html#case-biodot'],
+        ]],
+      ],
+    },
+    {
+      label: '수행일지',
+      description: '1~12회차의 수행일지와 기록 기준을 확인합니다.',
+      groups: [
+        ['1~6회차', journalLinks(1, 6)],
+        ['7~12회차', journalLinks(7, 12)],
+        ['일지와 증빙', [
+          ['수행일지 전체', 'resources.html#journals'],
+          ['수행일지 및 증빙 기준', './#records'],
+        ]],
+      ],
+    },
+  ];
+
+  const base = new URL('.', document.currentScript.src);
+  const current = new URL(location.href);
+  const pagePath = (url) => url.pathname.replace(/\/index(?:\.html)?$/, '/').replace(/\.html$/, '').replace(/\/$/, '');
+
+  function renderGroup([title, links]) {
+    const group = document.createElement('div');
+    group.className = 'site-menu-group';
+    const heading = document.createElement('h3');
+    heading.textContent = title;
+    const list = document.createElement('ul');
+    for (const [label, path] of links) {
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      const target = new URL(path, base);
+      const samePage = target.origin === current.origin && pagePath(target) === pagePath(current);
+      link.href = samePage && target.hash ? target.hash : target.href;
+      link.textContent = label;
+      item.append(link);
+      list.append(item);
+    }
+    group.append(heading, list);
+    return group;
+  }
+
+  function renderMenu({ label, description, groups }) {
+    const disclosure = document.createElement('details');
+    disclosure.className = 'site-menu';
+    disclosure.name = 'consulting-navigation';
+
+    const summary = document.createElement('summary');
+    summary.textContent = label;
+
+    const panel = document.createElement('div');
+    panel.className = 'site-menu-panel';
+    const intro = document.createElement('div');
+    intro.className = 'site-menu-intro';
+    const title = document.createElement('h2');
+    title.textContent = label;
+    const text = document.createElement('p');
+    text.textContent = description;
+    intro.append(title, text);
+    const columns = document.createElement('div');
+    columns.className = 'site-menu-columns';
+    columns.append(...groups.map(renderGroup));
+    panel.append(intro, columns);
+    disclosure.append(summary, panel);
+    return disclosure;
+  }
+
+  nav.replaceChildren(...menus.map(renderMenu));
+
+  document.addEventListener('click', (event) => {
+    const openMenu = nav.querySelector('.site-menu[open]');
+    if (openMenu && (!openMenu.contains(event.target) || event.target.closest('.site-menu-group a'))) {
+      openMenu.open = false;
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    const openMenu = nav.querySelector('.site-menu[open]');
+    if (event.key !== 'Escape' || !openMenu) return;
+    event.preventDefault();
+    openMenu.open = false;
+    openMenu.querySelector('summary').focus();
+  });
+})();

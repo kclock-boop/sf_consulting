@@ -120,10 +120,78 @@ button, select { cursor: pointer; }
 .hero time span { margin-left: 4px; font-size: 13px; color: var(--muted); }
 .carol-jump { display: none; color: var(--teal); font-size: 13px; font-weight: 800; text-underline-offset: 3px; }
 
-.section-nav { display: flex; flex-wrap: wrap; gap: 6px; margin-block: 16px; }
-.section-nav a { display: inline-flex; align-items: center; min-height: 42px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); font-size: 13px; font-weight: 750; text-decoration: none; }
-.section-nav a:hover, .section-nav a[aria-current] { border-color: #a7c9c2; background: #e6f5ef; color: var(--teal); }
+.section-nav { position: relative; z-index: 2; border-bottom: 1px solid var(--line); background: var(--paper); }
+.section-nav-inner { position: relative; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.site-menu > summary, .section-nav-inner > a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 7px 13px;
+  border-bottom: 3px solid transparent;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 800;
+  list-style: none;
+  text-decoration: none;
+  cursor: pointer;
+}
+.site-menu > summary::-webkit-details-marker { display: none; }
+.site-menu > summary::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  margin: 0 1px 3px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.site-menu > summary:hover, .section-nav-inner > a:hover, .site-menu[open] > summary {
+  background: #edf7f6;
+  color: var(--teal);
+}
+.site-menu[open] > summary { border-bottom-color: #18776b; }
+.site-menu[open] > summary::after { margin-top: 5px; transform: rotate(225deg); }
+.site-menu-panel {
+  position: absolute;
+  inset: calc(100% + 7px) 0 auto;
+  display: grid;
+  grid-template-columns: minmax(180px, 24%) minmax(0, 1fr);
+  max-height: min(65dvh, 560px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #c4dce2;
+  border-radius: 14px;
+  background: var(--paper);
+  box-shadow: 0 15px 36px rgb(19 43 61 / 17%);
+}
+.site-menu-intro { padding: 25px 22px; background: linear-gradient(140deg, #edf8f6, #e4f0fe); }
+.site-menu-intro h2 { color: #17486f; font-size: clamp(19px, 2.1vw, 29px); font-weight: 850; line-height: 1.2; letter-spacing: -.05em; }
+.site-menu-intro p { margin-top: 10px; color: #38576a; font-size: 13px; line-height: 1.65; }
+.site-menu-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 12px; padding: 17px; }
+.site-menu-group { min-width: 0; }
+.site-menu-group h3 { padding: 6px 9px; border-bottom: 1px solid var(--line); color: #17486f; font-size: 14px; font-weight: 850; }
+.site-menu-group ul { display: grid; gap: 2px; padding: 5px 0 0; list-style: none; }
+.site-menu-group a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 39px;
+  padding: 6px 9px;
+  border-radius: 6px;
+  color: #263f52;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.site-menu-group a::before { content: ''; flex: 0 0 4px; height: 4px; border-radius: 50%; background: #57968f; }
+.site-menu-group a:hover, .site-menu-group a:focus-visible { color: var(--teal); background: #edf7f6; text-decoration: underline; }
+.site-menu-group a:focus-visible { outline-offset: -2px; }
 .detail-body [id], .resource-section { scroll-margin-top: 16px; }
+.resource-card[id], .journal-list li[id] { scroll-margin-top: 16px; }
+.resource-card:target, .journal-list li:target { border-color: #5e9e97; }
 .detail-body a, .resource-card a { color: var(--teal); font-weight: 750; text-underline-offset: 3px; }
 .resource-page h1 { margin-block: 20px 24px; font-size: clamp(28px, 4vw, 44px); letter-spacing: -.06em; line-height: 1.2; }
 .resource-section { margin-bottom: 23px; }
@@ -322,7 +390,12 @@ button, select { cursor: pointer; }
   .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .schedule-table th, .schedule-table td { padding-inline: 5px; }
   .sidebar { margin-top: 4px; grid-template-columns: minmax(0, 1fr); }
-  .section-nav a { min-height: 40px; padding-inline: 9px; }
+  .section-nav-inner { gap: 0 3px; padding-block: 3px; }
+  .site-menu > summary, .section-nav-inner > a { gap: 6px; min-height: 43px; padding-inline: 7px; font-size: 13px; }
+  .site-menu-panel { grid-template-columns: 1fr; }
+  .site-menu-intro { padding: 14px; }
+  .site-menu-intro p { margin-top: 4px; }
+  .site-menu-columns { padding: 10px; }
 }
 
 @media (max-width: 360px) {

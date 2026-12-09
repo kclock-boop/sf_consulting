@@ -8,6 +8,7 @@
   <title>컨설팅 자료 | 에스지서보(주) 스마트공장 컨설팅</title>
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="stylesheet" href="styles.css">
+  <script src="site-menu.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">자료 본문으로 건너뛰기</a>
@@ -18,14 +19,17 @@
     </div>
   </header>
 
-  <main class="wrap resource-page" id="main">
-    <nav class="section-nav" aria-label="컨설팅 메뉴">
+  <nav class="section-nav" aria-label="컨설팅 메뉴">
+    <div class="wrap section-nav-inner">
       <a href="index.html#agenda">컨설팅 회의</a>
       <a href="#library">스마트공장 자료실</a>
       <a href="#requests">기업 요청사항</a>
       <a href="#cases">구축 사례</a>
       <a href="#journals">수행일지</a>
-    </nav>
+    </div>
+  </nav>
+
+  <main class="wrap resource-page" id="main">
     <h1>컨설팅 자료</h1>
 
     <section class="resource-section" id="library" aria-labelledby="library-title">
@@ -67,12 +71,12 @@
     <section class="resource-section" id="cases" aria-labelledby="cases-title">
       <h2 id="cases-title">구축 사례</h2>
       <div class="resource-grid">
-        <article class="resource-card">
+        <article class="resource-card" id="case-dst">
           <h3>DST · 가공공정과 생산관리</h3>
           <p>MES로 생산관리 기반을 마련한 뒤 가공 자동화와 CAM 프로그램 관리까지 확장한 사례입니다. 가공 작업과 실제 설비 기록을 어느 단계부터 연결할지 토론할 때 참고합니다.</p>
           <a href="https://www.samsung-smartfactory.com/media/case-by-industry/5100">삼성전자 공개 사례 보기</a>
         </article>
-        <article class="resource-card">
+        <article class="resource-card" id="case-biodot">
           <h3>바이오닷 · LOT 추적</h3>
           <p>QR코드와 바코드를 활용해 재고·입출고·LOT 이력을 연계한 사례입니다. 작업지시에서 검사 결과까지 유지할 식별값을 정할 때 참고합니다.</p>
           <a href="https://www.samsung-smartfactory.com/media/case-by-industry/5119">삼성전자 공개 사례 보기</a>
@@ -85,18 +89,18 @@
       <div class="resource-card">
         <p>회차별 일지에는 방문일, 컨설턴트, 수행 내용, 현장 확인 결과와 차기 계획을 기록합니다. 서명·날인과 증빙은 회차별로 확인합니다.</p>
         <ol class="journal-list" aria-label="회차별 수행일지 상태">
-            <li><strong>1회차 · 착수회의</strong><span>결과 기록 예정</span><a href="index.html#results">수행결과 항목 보기</a></li>
-            <li><strong>2회차 · 현장진단</strong><span>일정 미정</span><a href="meeting-02.html">회의자료 초안 보기</a></li>
-            <li><strong>3회차</strong><span>일정 및 기록 미정</span></li>
-            <li><strong>4회차</strong><span>일정 및 기록 미정</span></li>
-            <li><strong>5회차</strong><span>일정 및 기록 미정</span></li>
-            <li><strong>6회차</strong><span>일정 및 기록 미정</span></li>
-            <li><strong>7회차</strong><span>일정 및 기록 미정</span></li>
-            <li><strong>8회차</strong><span>일정 및 기록 미정</span></li>
-            <li><strong>9회차</strong><span>일정 및 기록 미정</span></li>
-            <li><strong>10회차</strong><span>일정 및 기록 미정</span></li>
-            <li><strong>11회차</strong><span>일정 및 기록 미정</span></li>
-            <li><strong>12회차</strong><span>일정 및 기록 미정</span></li>
+            <li id="journal-01"><strong>1회차 · 착수회의</strong><span>결과 기록 예정</span><a href="index.html#results">수행결과 항목 보기</a></li>
+            <li id="journal-02"><strong>2회차 · 현장진단</strong><span>일정 미정</span><a href="meeting-02.html">회의자료 초안 보기</a></li>
+            <li id="journal-03"><strong>3회차</strong><span>일정 및 기록 미정</span></li>
+            <li id="journal-04"><strong>4회차</strong><span>일정 및 기록 미정</span></li>
+            <li id="journal-05"><strong>5회차</strong><span>일정 및 기록 미정</span></li>
+            <li id="journal-06"><strong>6회차</strong><span>일정 및 기록 미정</span></li>
+            <li id="journal-07"><strong>7회차</strong><span>일정 및 기록 미정</span></li>
+            <li id="journal-08"><strong>8회차</strong><span>일정 및 기록 미정</span></li>
+            <li id="journal-09"><strong>9회차</strong><span>일정 및 기록 미정</span></li>
+            <li id="journal-10"><strong>10회차</strong><span>일정 및 기록 미정</span></li>
+            <li id="journal-11"><strong>11회차</strong><span>일정 및 기록 미정</span></li>
+            <li id="journal-12"><strong>12회차</strong><span>일정 및 기록 미정</span></li>
         </ol>
       </div>
     </section>
