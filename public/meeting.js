@@ -66,3 +66,33 @@ document.querySelector('#print').addEventListener('click', () => window.print())
 window.addEventListener('hashchange', () => openAgenda(location.hash.slice(1)));
 filterAgenda();
 openAgenda(location.hash.slice(1));
+
+const carol = document.querySelector('#christmas-audio');
+const carolPlay = document.querySelector('#carol-play');
+const carolError = document.querySelector('#carol-error');
+
+if (carol && carolPlay && carolError) {
+  function updateCarolButton() {
+    carolPlay.textContent = carol.paused ? '캐럴 재생' : '캐럴 일시정지';
+  }
+
+  for (const event of ['play', 'pause', 'ended']) {
+    carol.addEventListener(event, updateCarolButton);
+  }
+
+  carolPlay.addEventListener('click', async () => {
+    carolError.hidden = true;
+    if (!carol.paused) {
+      carol.pause();
+      return;
+    }
+    try {
+      await carol.play();
+    } catch (error) {
+      if (error.name !== 'AbortError') carolError.hidden = false;
+    }
+  });
+
+  carol.hidden = true;
+  carolPlay.hidden = false;
+}

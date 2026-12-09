@@ -61,6 +61,7 @@ button, select { cursor: pointer; }
 .button.primary span { font-size: 17px; line-height: 1; }
 .hero time, .hero-status { border: 1px solid #d5e4e9; border-radius: 7px; padding: 6px 10px; color: #254455; background: #ffffffd9; font-size: 13px; font-weight: 800; white-space: nowrap; }
 .hero time span { margin-left: 4px; font-size: 13px; color: var(--muted); }
+.carol-jump { display: none; color: var(--teal); font-size: 13px; font-weight: 800; text-underline-offset: 3px; }
 
 .toolbar {
   display: grid;
@@ -136,6 +137,31 @@ button, select { cursor: pointer; }
 .diagnostic-table :is(th, td):last-child { text-align: left; white-space: normal; }
 
 .sidebar { display: grid; align-content: start; gap: 12px; margin-top: 48px; }
+.christmas-card { min-width: 0; padding: 9px; border: 1px solid #e7d9cd; border-radius: 12px; background: #fffbf6; scroll-margin-top: 14px; }
+.christmas-scene { position: relative; overflow: hidden; margin: 0; aspect-ratio: 2; border-radius: 8px; background: #52382c; }
+.christmas-scene img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.christmas-scene figcaption {
+  position: absolute;
+  inset: auto 8px 8px;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: #211711e8;
+  color: #fffaf4;
+  line-height: 1.4;
+}
+.christmas-scene figcaption span { color: #f5d9bf; font-size: 11px; font-weight: 700; }
+.christmas-scene figcaption strong { font-size: 14px; font-weight: 850; }
+.christmas-controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 5px 10px; padding: 8px 2px 0; }
+.christmas-controls audio { max-width: 100%; }
+.carol-title { padding-inline-start: 5px; color: #684833; font-size: 13px; font-weight: 750; }
+.carol-play { min-height: 40px; padding: 5px 12px; border: 1px solid #dfc7b3; border-radius: 7px; background: var(--paper); color: #613a29; font-size: 13px; font-weight: 850; }
+.carol-play:hover { background: #f8ede1; border-color: #b99274; }
+.carol-error { padding: 6px 5px 0; color: #8b2f1d; font-size: 12px; }
 .decisions-card { color: var(--ink); border: 1px solid #c9e4db; border-radius: 12px; padding: 22px; background: linear-gradient(140deg, #f2fbf7, #e4f4ee); }
 .marker { font-size: 12px; }
 .decisions-card h2 { margin: 5px 0 9px; font-size: 23px; line-height: 1.25; font-weight: 850; letter-spacing: -.06em; }
@@ -181,6 +207,7 @@ button, select { cursor: pointer; }
   .hero-description { font-size: 14px; margin-top: 14px; }
   .hero-actions { margin-top: 14px; gap: 8px; }
   .hero time, .hero-status { font-size: 13px; }
+  .carol-jump { display: inline-block; padding: 6px 3px; }
   .toolbar { grid-template-columns: minmax(0, 1fr) auto; margin-top: 12px; }
   .search { grid-column: 1 / -1; }
   .meeting-layout { grid-template-columns: minmax(0, 1fr); padding-block: 17px 22px; }
@@ -208,7 +235,7 @@ button, select { cursor: pointer; }
   .masthead { background: white; }
   .masthead-inner { display: flex; min-height: 0; padding-bottom: 3mm; }
   .brand img { width: 26mm; }
-  .hero-art, .hero .eyebrow span, .hero .button, .masthead-link, .meeting-nav, .toolbar, .sidebar, #agenda-count, .no-results, .agenda-action, .footer a, .skip { display: none !important; }
+  .hero-art, .hero .eyebrow span, .hero .button, .carol-jump, .masthead-link, .meeting-nav, .toolbar, .sidebar, #agenda-count, .no-results, .agenda-action, .footer a, .skip { display: none !important; }
   .hero, .hero-description, .hero .eyebrow, .hero time, .hero time span, .hero-status, .hero h1 strong { color: var(--ink); background: white; }
   .hero-inner { display: block; min-height: 0; padding-block: 4mm 2mm; }
   .hero-copy { max-inline-size: 100%; }
