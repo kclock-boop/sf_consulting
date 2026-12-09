@@ -17,7 +17,7 @@
 
 박경부·강사회 컨설턴트는 각각 1~12회차 수행계획으로 표시합니다. 회차별 방문일과 운영 방식은 협의 후 반영합니다. [Netlify에서 1회차 회의 보기](https://sgservo.netlify.app/#agenda)
 
-컨설팅 메뉴를 누르면 회의 안건, 스마트공장·AX/DX 자료실, 기업 요청사항, 구축 사례, 수행일지의 하위 항목이 펼쳐집니다. 1회차 첫 화면에서는 AI훈련확산센터 안내 배너 아래에 메뉴가 있습니다. 메뉴와 하위 항목은 `public/site-menu.js`에서, 자료 내용과 수행일지 목록은 `public/resources.html`에서 수정합니다. 1회차 수행결과는 현장 확인과 회의 합의가 끝난 뒤 입력할 항목을 표시합니다. [Netlify에서 컨설팅 자료 보기](https://sgservo.netlify.app/resources)
+컨설팅 메뉴를 누르면 회의 안건, 스마트공장·AX/DX 자료실, 기업 요청사항, 구축 사례, 수행일지의 하위 항목이 펼쳐집니다. 1회차 첫 화면에서는 제조 현장 사진 위에 메뉴가 배치됩니다. 메뉴와 하위 항목은 `public/site-menu.js`에서, 자료 내용과 수행일지 목록은 `public/resources.html`에서 수정합니다. 1회차 수행결과는 현장 확인과 회의 합의가 끝난 뒤 입력할 항목을 표시합니다. [Netlify에서 컨설팅 자료 보기](https://sgservo.netlify.app/resources)
 
 **수행일지** 메뉴를 열면 1~12회차를 바로 선택할 수 있습니다. **수행일지 전체**에서는 12개 회차의 작성 상태와 연결된 자료를 카드로 확인합니다. [수행일지 전체 보기](https://sgservo.netlify.app/resources#journals)
 
