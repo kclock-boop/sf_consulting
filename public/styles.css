@@ -238,8 +238,11 @@ button, select { cursor: pointer; }
   overflow-wrap: anywhere;
 }
 .site-menu-group a::before { content: ''; flex: 0 0 4px; height: 4px; border-radius: 50%; background: #57968f; }
-.site-menu-group a:hover, .site-menu-group a:focus-visible { color: var(--teal); background: #edf7f6; text-decoration: underline; }
-.site-menu-group a:focus-visible { outline-offset: -2px; }
+.site-menu-group a:focus-visible { color: var(--teal); background: #edf7f6; text-decoration: underline; outline-offset: -2px; }
+@media (hover: hover) {
+  .site-menu-group a:hover { border-color: var(--edge-accent); background: var(--edge-accent); color: #fff; text-decoration: underline; }
+  .site-menu-group a:hover::before { background: currentColor; }
+}
 .round-tiles, .round-tiles + .site-menu-group { grid-column: 1 / -1; }
 .round-tiles ul, .journal-list {
   display: grid;
