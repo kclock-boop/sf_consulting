@@ -94,18 +94,61 @@
   const initialPage = new URL(location.href);
   const pagePath = (url) => url.pathname.replace(/\/index(?:\.html)?$/, '/').replace(/\.html$/, '').replace(/\/$/, '');
   const secondMeetingPath = pagePath(new URL('meeting-02.html', base));
+  const selectionKey = 'consulting-menu-selection';
+  const locationKey = (url) => pagePath(url) + url.hash;
+
+  function rememberMenu(link, menu) {
+    const target = new URL(link.href);
+    if (target.origin !== location.origin) return;
+
+    const destination = locationKey(target);
+    const key = menu.dataset.menu;
+    if (destination === locationKey(new URL(location.href))) {
+      history.replaceState({ ...history.state, consultingMenu: key }, '');
+      return;
+    }
+
+    // A regular navigation can replace the document before the menu is updated.
+    try {
+      sessionStorage.setItem(selectionKey, JSON.stringify({ destination, key }));
+    } catch {
+      // The destination still determines the current menu when storage is restricted.
+    }
+  }
+
+  function restoreMenu(current) {
+    try {
+      const pending = JSON.parse(sessionStorage.getItem(selectionKey));
+      if (pending?.destination === locationKey(current)) {
+        sessionStorage.removeItem(selectionKey);
+        history.replaceState({ ...history.state, consultingMenu: pending.key }, '');
+      }
+    } catch {
+      // The current history entry also works without session storage.
+    }
+    return history.state?.consultingMenu;
+  }
 
   function updateCurrentMenu() {
     const current = new URL(location.href);
     const path = pagePath(current);
     const hash = current.hash || (path === secondMeetingPath ? '#agenda' : '');
+    const currentParents = [];
     for (const link of nav.querySelectorAll('.site-menu-group a')) {
       const target = new URL(link.href);
       if (target.origin === current.origin && pagePath(target) === path && target.hash === hash) {
         link.setAttribute('aria-current', target.hash ? 'location' : 'page');
+        currentParents.push(link.closest('.site-menu'));
       } else {
         link.removeAttribute('aria-current');
       }
+    }
+    const previous = restoreMenu(current);
+    const activeParent = currentParents.find((menu) => menu.dataset.menu === previous) || currentParents[0];
+    for (const menu of nav.querySelectorAll('.site-menu')) {
+      const summary = menu.querySelector('summary');
+      if (menu === activeParent) summary.setAttribute('aria-current', 'true');
+      else summary.removeAttribute('aria-current');
     }
   }
 
@@ -134,6 +177,7 @@
     const disclosure = document.createElement('details');
     disclosure.className = 'site-menu';
     disclosure.name = 'consulting-navigation';
+    disclosure.dataset.menu = icon;
 
     const summary = document.createElement('summary');
     const symbol = document.createElement('span');
@@ -170,11 +214,17 @@
   nav.replaceChildren(...menus.map(renderMenu));
   updateCurrentMenu();
   window.addEventListener('hashchange', updateCurrentMenu);
+  window.addEventListener('meeting-location-change', updateCurrentMenu);
+  window.addEventListener('popstate', updateCurrentMenu);
   window.addEventListener('pageshow', updateCurrentMenu);
 
   document.addEventListener('click', (event) => {
     const openMenu = nav.querySelector('.site-menu[open]');
-    if (openMenu && (!openMenu.contains(event.target) || event.target.closest('.site-menu-group a'))) {
+    const link = event.target.closest('.site-menu-group a');
+    if (link && openMenu?.contains(link) && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+      rememberMenu(link, openMenu);
+    }
+    if (openMenu && (!openMenu.contains(event.target) || link)) {
       openMenu.open = false;
       updateCurrentMenu();
     }

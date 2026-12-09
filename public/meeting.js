@@ -30,6 +30,22 @@ function openAgenda(id, focus = false) {
   target.scrollIntoView({ block: 'start' });
 }
 
+function goToMeetingSection(hash) {
+  const id = hash.slice(1);
+  const target = document.getElementById(id);
+  if (!target) return;
+
+  if (location.hash !== hash) {
+    history.pushState(null, '', hash);
+    window.dispatchEvent(new Event('meeting-location-change'));
+  }
+  if (target.closest('.agenda-item')) {
+    openAgenda(id, true);
+  } else {
+    target.scrollIntoView({ block: 'start' });
+  }
+}
+
 items.forEach((item) => { item.open = false; });
 document.querySelector('.toolbar').hidden = false;
 search.addEventListener('input', filterAgenda);
@@ -37,8 +53,7 @@ jump.addEventListener('change', () => {
   const target = jump.value;
   jump.value = '';
   if (!target) return;
-  if (location.hash !== `#${target}`) history.pushState(null, '', `#${target}`);
-  openAgenda(target, true);
+  goToMeetingSection(`#${target}`);
 });
 
 document.querySelectorAll('a[href^="#"]').forEach((link) => {
@@ -47,8 +62,7 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
   link.addEventListener('click', (event) => {
     if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    if (location.hash !== link.hash) history.pushState(null, '', link.hash);
-    openAgenda(target, true);
+    goToMeetingSection(link.hash);
   });
 });
 

@@ -108,15 +108,9 @@ if (toolbar && printButton && typeof window.HTMLDialogElement?.prototype.showMod
           link.addEventListener('click', (event) => {
             if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
             dialog.close();
-            if (typeof window.openAgenda !== 'function') return;
+            if (typeof window.goToMeetingSection !== 'function') return;
             event.preventDefault();
-            if (location.hash !== target.hash) history.pushState(null, '', target.hash);
-            const section = document.getElementById(target.hash.slice(1));
-            if (section?.closest('.agenda-item')) {
-              window.openAgenda(target.hash.slice(1), true);
-            } else {
-              section?.scrollIntoView({ block: 'start' });
-            }
+            window.goToMeetingSection(target.hash);
           });
         }
         item.append(link);

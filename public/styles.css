@@ -147,6 +147,8 @@ button, select { cursor: pointer; }
   background: #f7fdfc;
   color: var(--teal);
 }
+.site-menu > summary[aria-current] { border-color: var(--edge-accent); background: var(--edge-accent); color: #fff; }
+.site-menu > summary[aria-current]::after { color: currentColor; }
 .site-menu[open] > summary::after { margin-bottom: 3px; transform: rotate(225deg); }
 .site-menu-icon {
   position: relative;
@@ -196,7 +198,8 @@ button, select { cursor: pointer; }
   text-align: center;
   font-size: 14px;
 }
-.section-nav-compact .site-menu[open] > summary { --menu-state-fill: var(--edge-accent); }
+.section-nav-compact .site-menu[open] > summary,
+.section-nav-compact .site-menu > summary[aria-current] { --menu-state-fill: var(--edge-accent); }
 @media (hover: hover) {
   .section-nav-compact :is(.site-menu > summary, .section-nav-inner > a):hover { --menu-state-fill: var(--edge-accent); }
 }
