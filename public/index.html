@@ -89,7 +89,13 @@
 
       <div class="meeting-layout" id="agenda">
         <section class="agenda" aria-labelledby="agenda-title">
-          <div class="section-heading"><h2 id="agenda-title">컨설팅 회의(1회차)</h2><p id="agenda-count" role="status"></p></div>
+          <div class="section-heading">
+            <h2 id="agenda-title">컨설팅 회의(1회차)</h2>
+            <div class="agenda-status">
+              <p id="agenda-count" role="status"></p>
+              <p class="agenda-progress" id="agenda-progress" role="status" hidden></p>
+            </div>
+          </div>
           <p class="no-results" id="no-results" hidden>일치하는 안건이 없습니다. 다른 검색어를 입력해 주세요.</p>
           <div id="agenda-list">
             <details class="agenda-item" id="kickoff" open>

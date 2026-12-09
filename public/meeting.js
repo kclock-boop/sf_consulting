@@ -114,6 +114,15 @@ function setupMeetingChecklist() {
     key: keyPrefix + checkbox.dataset.checkKey,
   }));
 
+  const progress = document.querySelector('#agenda-progress');
+
+  function updateChecklistProgress() {
+    if (!progress) return;
+    const completed = checklist.filter(({ checkbox }) => checkbox.checked).length;
+    progress.textContent = '확인 완료 ' + completed + '/' + checklist.length;
+    progress.hidden = false;
+  }
+
   function restoreChecks() {
     try {
       for (const { checkbox, key } of checklist) {
@@ -122,10 +131,12 @@ function setupMeetingChecklist() {
     } catch {
       // The checklist still works on the current page if storage is unavailable.
     }
+    updateChecklistProgress();
   }
 
   for (const { checkbox, key } of checklist) {
     checkbox.addEventListener('change', () => {
+      updateChecklistProgress();
       try {
         localStorage.setItem(key, checkbox.checked ? '1' : '0');
       } catch {
