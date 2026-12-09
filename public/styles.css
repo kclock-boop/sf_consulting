@@ -65,6 +65,8 @@ button, select { cursor: pointer; }
 .print-meeting-date { display: none; }
 .carol-jump { display: none; color: var(--teal); font-size: 13px; font-weight: 800; text-underline-offset: 3px; }
 
+.training-banner { margin: 16px 0 0; }
+.training-banner img { display: block; width: 100%; height: auto; border-radius: 12px; }
 .section-nav { position: relative; z-index: 2; margin-block: 18px; }
 .section-nav-inner { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
 .site-menu > summary, .section-nav-inner > a {
@@ -134,6 +136,20 @@ button, select { cursor: pointer; }
 .site-menu-icon[data-icon="journals"] { --icon-background: #e3f2f8; --icon-ink: #256880; }
 .site-menu-icon[data-icon="journals"]::before { inset: 10px 9px; border: 2px solid; border-radius: 4px; }
 .site-menu-icon[data-icon="journals"]::after { top: 16px; left: 10px; width: 20px; height: 2px; background: currentColor; }
+.section-nav-compact { margin-top: 10px; }
+.section-nav-compact :is(.site-menu > summary, .section-nav-inner > a) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 9px;
+  border-radius: 999px;
+  text-align: center;
+  font-size: 14px;
+}
+.section-nav-compact .site-menu-icon { display: none; }
+.section-nav-compact .site-menu > summary::after { flex: none; margin-bottom: 3px; }
+.section-nav-compact .site-menu[open] > summary::after { margin-bottom: 0; }
 .site-menu-panel {
   position: absolute;
   inset: calc(100% + 7px) 0 auto;
@@ -425,7 +441,7 @@ button, select { cursor: pointer; }
   .masthead { background: white; }
   .masthead-inner { display: flex; min-height: 0; padding-bottom: 3mm; }
   .brand img { width: 26mm; }
-  .hero-art, .hero .eyebrow span, .hero .button, .carol-jump, .masthead-link, .meeting-nav, .section-nav, .toolbar, .sidebar, #agenda-count, .no-results, .agenda-action, .footer a, .skip { display: none !important; }
+  .hero-art, .hero .eyebrow span, .hero .button, .carol-jump, .masthead-link, .meeting-nav, .training-banner, .section-nav, .toolbar, .sidebar, #agenda-count, .no-results, .agenda-action, .footer a, .skip { display: none !important; }
   .hero, .hero-description, .hero .eyebrow, .hero-status, .hero h1 strong { color: var(--ink); background: white; }
   .hero-inner { display: block; min-height: 0; padding-block: 4mm 2mm; }
   .hero-copy { max-inline-size: 100%; }
