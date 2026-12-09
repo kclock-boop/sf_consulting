@@ -10,6 +10,7 @@
   const menus = [
     {
       label: '컨설팅 회의',
+      icon: 'meeting',
       description: '회차별 안건과 현장 진행 자료를 확인합니다.',
       groups: [
         ['1회차 · 착수 안내', [
@@ -33,6 +34,7 @@
     },
     {
       label: '스마트공장 자료실',
+      icon: 'library',
       description: '지원사업 공고와 스마트제조 관련 자료를 모았습니다.',
       groups: [
         ['스마트공장', [
@@ -48,6 +50,7 @@
     },
     {
       label: '기업 요청사항',
+      icon: 'requests',
       description: '신청서 검토 항목과 수요기업 준비자료를 확인합니다.',
       groups: [
         ['신청서 검토', [
@@ -63,6 +66,7 @@
     },
     {
       label: '구축 사례',
+      icon: 'cases',
       description: '가공공정 관리와 LOT 추적 사례를 살펴봅니다.',
       groups: [
         ['공개 구축 사례', [
@@ -74,6 +78,7 @@
     },
     {
       label: '수행일지',
+      icon: 'journals',
       description: '1~12회차의 수행일지와 기록 기준을 확인합니다.',
       groups: [
         ['1~6회차', journalLinks(1, 6)],
@@ -110,13 +115,19 @@
     return group;
   }
 
-  function renderMenu({ label, description, groups }) {
+  function renderMenu({ label, icon, description, groups }) {
     const disclosure = document.createElement('details');
     disclosure.className = 'site-menu';
     disclosure.name = 'consulting-navigation';
 
     const summary = document.createElement('summary');
-    summary.textContent = label;
+    const symbol = document.createElement('span');
+    symbol.className = 'site-menu-icon';
+    symbol.dataset.icon = icon;
+    symbol.setAttribute('aria-hidden', 'true');
+    const caption = document.createElement('span');
+    caption.textContent = label;
+    summary.append(symbol, caption);
 
     const panel = document.createElement('div');
     panel.className = 'site-menu-panel';
@@ -132,6 +143,9 @@
     columns.append(...groups.map(renderGroup));
     panel.append(intro, columns);
     disclosure.append(summary, panel);
+    disclosure.addEventListener('toggle', () => {
+      if (disclosure.open) panel.scrollIntoView({ block: 'nearest' });
+    });
     return disclosure;
   }
 
