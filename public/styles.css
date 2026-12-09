@@ -366,9 +366,9 @@ button, select { cursor: pointer; }
 .agenda-action::after { content: ''; width: 7px; height: 7px; margin: 0 2px 3px 0; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
 .agenda-item[open] .agenda-action::before { content: '접기'; }
 .agenda-item[open] .agenda-action::after { margin: 3px 2px 0 0; transform: rotate(225deg); }
-.detail-body { padding: 19px 21px 22px; font-size: 14px; line-height: 1.7; color: #334e5f; overflow-wrap: anywhere; }
+.detail-body { padding: 19px 21px 22px; font-size: 15px; line-height: 1.8; color: #334e5f; overflow-wrap: anywhere; }
 .detail-intro { margin-bottom: 14px; }
-.detail-body h3 { margin: 16px 0 6px; color: var(--ink); font-size: 15px; font-weight: 900; }
+.detail-body h3 { margin: 16px 0 6px; color: var(--ink); font-size: 16px; font-weight: 900; }
 .detail-body h3:first-child { margin-top: 0; }
 .bullets { padding-inline-start: 20px; }
 .bullets li + li { margin-top: 7px; }
@@ -383,16 +383,20 @@ button, select { cursor: pointer; }
 .flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; list-style: none; padding: 0; margin: 0 0 15px; }
 .flow li { color: #345768; background: #edf3f7; font-weight: 800; font-size: 12px; padding: 7px 9px; border-radius: 5px; text-align: center; align-content: center; }
 .flow li.focus-step { color: #0d574d; background: #dff2ec; }
-.schedule-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.schedule-table { width: 100%; border-collapse: collapse; font-size: 14px; }
 .schedule-table th, .schedule-table td { padding: 8px 9px; border-bottom: 1px solid #dfe9eb; text-align: left; }
 .schedule-table thead, .schedule-table tfoot { color: var(--ink); background: #eaf3f4; }
 .schedule-table strong, .schedule-table small { display: block; }
 .schedule-table strong { color: var(--ink); }
-.schedule-table small { font-size: 12px; }
+.schedule-table small { font-size: 13px; }
 .schedule-table :is(th, td):last-child { text-align: center; white-space: nowrap; }
 .schedule-table th:first-child { white-space: nowrap; }
 .schedule-table tfoot th { white-space: normal; }
 .diagnostic-table :is(th, td):last-child, .phase-table :is(th, td):last-child { text-align: left; white-space: normal; }
+@media screen {
+  .detail-body .note { font-size: 13.5px; }
+  .detail-body .flow li { font-size: 13px; }
+}
 
 .sidebar { display: grid; align-content: start; gap: 12px; margin-top: 48px; }
 .christmas-card { min-width: 0; padding: 9px; border: 1px solid #e7d9cd; border-radius: 12px; background: #fffbf6; scroll-margin-top: 14px; }
@@ -567,7 +571,7 @@ button, select { cursor: pointer; }
   .number { width: 7mm; height: 7mm; }
   .summary-copy strong { font-size: 11pt; }
   .summary-copy small, .detail-body, .detail-body h3, .note, .schedule-table, .schedule-table small { font-size: 9pt; }
-  .detail-body { padding: 2mm 3mm 3mm; }
+  .detail-body { padding: 2mm 3mm 3mm; line-height: 1.7; }
   .detail-intro, .flow { margin-bottom: 2mm; }
   .running-order div { padding-block: 1mm; }
   .detail-body h3 { margin-top: 2mm; break-after: avoid; }
