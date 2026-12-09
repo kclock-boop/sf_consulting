@@ -100,10 +100,9 @@ if (carol && carolPlay && carolError) {
 
 const christmasCard = document.querySelector('#christmas-card');
 const fireplaceButton = document.querySelector('#fireplace-motion');
+const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 if (christmasCard && fireplaceButton) {
-  const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-
   function setFireplaceMotion(playing) {
     christmasCard.dataset.motion = playing ? 'playing' : 'paused';
     fireplaceButton.textContent = playing ? '화면 일시정지' : '화면 재생';
@@ -115,4 +114,22 @@ if (christmasCard && fireplaceButton) {
   motionPreference.addEventListener('change', (event) => setFireplaceMotion(!event.matches));
   setFireplaceMotion(!motionPreference.matches);
   fireplaceButton.hidden = false;
+}
+
+const winterHero = document.querySelector('.hero-winter');
+const snowToggle = document.querySelector('#snow-toggle');
+
+if (winterHero && snowToggle) {
+  const status = snowToggle.querySelector('.snow-status');
+
+  function setSnow(playing) {
+    winterHero.dataset.snow = playing ? 'on' : 'off';
+    snowToggle.setAttribute('aria-pressed', String(playing));
+    status.textContent = playing ? '켜짐' : '꺼짐';
+  }
+
+  snowToggle.addEventListener('click', () => setSnow(winterHero.dataset.snow !== 'on'));
+  motionPreference.addEventListener('change', (event) => setSnow(!event.matches));
+  setSnow(!motionPreference.matches);
+  snowToggle.hidden = false;
 }
