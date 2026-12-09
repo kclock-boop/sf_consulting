@@ -1,5 +1,31 @@
 .toolbar-with-chatbot { grid-template-columns: minmax(0, 1fr) minmax(135px, 178px) auto auto; }
 .chatbot-launch { min-width: 0; gap: 0; padding-inline: 13px; }
+.button.chatbot-fab {
+  position: fixed;
+  z-index: 4;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: max(14px, env(safe-area-inset-bottom));
+  gap: 7px;
+  min-height: 46px;
+  padding-inline: 13px;
+  border-color: #fff;
+  border-radius: 999px;
+  box-shadow: 0 5px 15px rgb(19 43 61 / 25%);
+}
+.chatbot-fab-icon { position: relative; width: 17px; height: 13px; border: 1.5px solid currentColor; border-radius: 4px; }
+.chatbot-fab-icon::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 2px;
+  width: 4px;
+  height: 4px;
+  border: solid currentColor;
+  border-width: 0 0 1.5px 1.5px;
+  background: var(--teal);
+  transform: skewY(-34deg);
+}
+.chatbot-fab:hover .chatbot-fab-icon::after { background: #084c45; }
 
 .chatbot {
   width: min(530px, calc(100% - 24px));
@@ -120,4 +146,4 @@
   .chatbot-suggestions { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
   .chatbot-suggestions button { flex: none; }
 }
-@media print { .chatbot { display: none !important; } }
+@media print { .chatbot, .chatbot-fab { display: none !important; } }

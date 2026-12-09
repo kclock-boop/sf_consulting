@@ -4,15 +4,6 @@ const toolbar = document.querySelector('.toolbar');
 const printButton = toolbar?.querySelector('#print');
 
 if (toolbar && printButton && typeof window.HTMLDialogElement?.prototype.showModal === 'function') {
-  const launch = document.createElement('button');
-  launch.type = 'button';
-  launch.className = 'button primary chatbot-launch';
-  launch.textContent = '스마트공장 챗봇';
-  launch.setAttribute('aria-haspopup', 'dialog');
-  launch.setAttribute('aria-controls', 'smart-factory-chatbot');
-  toolbar.classList.add('toolbar-with-chatbot');
-  printButton.before(launch);
-
   const dialog = document.createElement('dialog');
   dialog.id = 'smart-factory-chatbot';
   dialog.className = 'chatbot';
@@ -37,6 +28,30 @@ if (toolbar && printButton && typeof window.HTMLDialogElement?.prototype.showMod
     </form>
   `;
   document.body.append(dialog);
+
+  function makeLauncher(label, className) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = `button primary ${className}`;
+    button.textContent = label;
+    button.setAttribute('aria-haspopup', 'dialog');
+    button.setAttribute('aria-controls', dialog.id);
+    button.addEventListener('click', () => dialog.showModal());
+    return button;
+  }
+
+  toolbar.classList.add('toolbar-with-chatbot');
+  printButton.before(makeLauncher('스마트공장 챗봇', 'chatbot-launch'));
+
+  if (document.body.hasAttribute('data-chatbot-quick-launch')) {
+    const quickLaunch = makeLauncher('챗봇', 'chatbot-fab');
+    quickLaunch.setAttribute('aria-label', '스마트공장 챗봇 바로 열기');
+    const icon = document.createElement('span');
+    icon.className = 'chatbot-fab-icon';
+    icon.setAttribute('aria-hidden', 'true');
+    quickLaunch.prepend(icon);
+    document.body.append(quickLaunch);
+  }
 
   const log = dialog.querySelector('.chatbot-log');
   const suggestionList = dialog.querySelector('.chatbot-suggestions');
@@ -128,7 +143,6 @@ if (toolbar && printButton && typeof window.HTMLDialogElement?.prototype.showMod
     event.preventDefault();
     ask(input.value);
   });
-  launch.addEventListener('click', () => dialog.showModal());
   close.addEventListener('click', () => dialog.close());
   reset.addEventListener('click', () => {
     resetChat();
