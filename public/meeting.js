@@ -124,9 +124,10 @@ function setupMeetingChecklist() {
     if (progressBar) {
       progressBar.max = checklist.length || 1;
       progressBar.value = completed;
-      progressBar.classList.toggle('is-complete', completed > 0 && completed === checklist.length);
     }
-    progress.parentElement.hidden = false;
+    const progressGroup = progress.parentElement;
+    progressGroup.classList.toggle('is-complete', completed > 0 && completed === checklist.length);
+    progressGroup.hidden = false;
   }
 
   function restoreChecks() {
