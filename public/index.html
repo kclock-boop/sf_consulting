@@ -33,224 +33,230 @@
     </div>
   </header>
 
-  <main class="wrap" id="main">
-    <div class="home-meeting-tools">
-      <a class="masthead-link" href="#prep">수요기업 준비사항 <span aria-hidden="true">↗</span></a>
-      <nav class="meeting-nav" aria-label="회의자료 회차 선택">
-        <details class="meeting-picker" data-meeting="01">
-          <summary><span>회의자료</span><strong data-meeting-label>1차 킥오프</strong><span class="meeting-arrow" aria-hidden="true"></span></summary>
-          <ul class="meeting-options">
-            <li><a href="index.html" aria-current="page">1차 킥오프</a></li>
-            <li><a href="meeting-02.html">2차 현장진단</a></li>
-          </ul>
-        </details>
-      </nav>
-    </div>
-    <div class="consulting-menu-banner">
-      <img class="consulting-menu-art" src="assets/consulting-robot-banner.jpg" width="2061" height="763" alt="">
-      <nav class="section-nav section-nav-compact" aria-label="컨설팅 메뉴">
-        <div class="section-nav-inner">
-          <a href="#agenda">컨설팅 회의</a>
-          <a href="resources.html#library">스마트공장 자료실</a>
-          <a href="resources.html#requests">기업 요청사항</a>
-          <a href="resources.html#cases">구축 사례</a>
-          <a href="resources.html#journals">수행일지</a>
+  <main class="home-main" id="main">
+    <div class="home-navigation">
+      <div class="wrap">
+        <div class="home-meeting-tools">
+          <a class="masthead-link" href="#prep">수요기업 준비사항 <span aria-hidden="true">↗</span></a>
+          <nav class="meeting-nav" aria-label="회의자료 회차 선택">
+            <details class="meeting-picker" data-meeting="01">
+              <summary><span>회의자료</span><strong data-meeting-label>1차 킥오프</strong><span class="meeting-arrow" aria-hidden="true"></span></summary>
+              <ul class="meeting-options">
+                <li><a href="index.html" aria-current="page">1차 킥오프</a></li>
+                <li><a href="meeting-02.html">2차 현장진단</a></li>
+              </ul>
+            </details>
+          </nav>
         </div>
-      </nav>
-    </div>
-
-    <div class="toolbar" aria-label="회의자료 도구" hidden>
-      <label class="search">
-        <span class="search-symbol" aria-hidden="true"></span>
-        <span class="sr-only">안건 검색</span>
-        <input id="agenda-search" type="search" placeholder="안건 검색 (예: LOT, 수행일지)" autocomplete="off" aria-controls="agenda-list">
-      </label>
-      <label class="jump">
-        <span class="sr-only">안건 바로가기</span>
-        <select id="agenda-jump">
-          <option value="">안건 바로가기</option>
-          <option value="kickoff">참석자 소개</option>
-          <option value="company">기업소개</option>
-          <option value="purpose">스마트공장 컨설팅 신청 목적</option>
-          <option value="program">’26~’27년 경남형 스마트공장 컨설팅 이해</option>
-          <option value="schedule">SG서보 컨설팅 수행계획</option>
-          <option value="diagnosis">현장순회</option>
-          <option value="decisions">토론 및 Q&A</option>
-          <option value="results">수행결과(1회차)</option>
-        </select>
-      </label>
-      <button type="button" id="print" class="button outline">인쇄 / PDF</button>
-    </div>
-
-    <div class="meeting-layout" id="agenda">
-      <section class="agenda" aria-labelledby="agenda-title">
-        <div class="section-heading"><h2 id="agenda-title">컨설팅 회의(1회차)</h2><p id="agenda-count" role="status"></p></div>
-        <p class="no-results" id="no-results" hidden>일치하는 안건이 없습니다. 다른 검색어를 입력해 주세요.</p>
-        <div id="agenda-list">
-          <details class="agenda-item" id="kickoff" open>
-            <summary><span class="number mint">01</span><span class="summary-copy"><strong>참석자 소개</strong><small>참석자와 역할 확인 · 컨설턴트 박경부, 강사회</small></span><span class="agenda-action" aria-hidden="true"></span></summary>
-            <div class="detail-body">
-              <ul class="bullets">
-                <li><strong>수요기업</strong> 생산관리 총괄과 생산관리·가공·품질 담당자가 소속과 담당 업무를 소개합니다.</li>
-                <li><strong>컨설턴트</strong> 박경부, 강사회가 이번 컨설팅의 역할과 참여 범위를 소개합니다.</li>
-                <li><strong>운영 확인</strong> 현장 안내 담당자, 연락 창구, 자료 열람과 촬영 가능 범위를 확인합니다.</li>
-              </ul>
-              <p class="note">시작 멘트와 현장 질문은 <a href="kickoff-script.html">1차 착수회의 진행 대본</a>에서 바로 볼 수 있습니다.</p>
+        <div class="consulting-menu-banner">
+          <img class="consulting-menu-art" src="assets/consulting-robot-banner.jpg" width="2061" height="763" alt="">
+          <nav class="section-nav section-nav-compact" aria-label="컨설팅 메뉴">
+            <div class="section-nav-inner">
+              <a href="#agenda">컨설팅 회의</a>
+              <a href="resources.html#library">스마트공장 자료실</a>
+              <a href="resources.html#requests">기업 요청사항</a>
+              <a href="resources.html#cases">구축 사례</a>
+              <a href="resources.html#journals">수행일지</a>
             </div>
-          </details>
-
-          <details class="agenda-item" id="company" open>
-            <summary><span class="number blue">02</span><span class="summary-copy"><strong>기업소개</strong><small>SG SERVO(주) 사업과 대표 제품 · 제조공정 흐름</small></span><span class="agenda-action" aria-hidden="true"></span></summary>
-            <div class="detail-body">
-              <p class="detail-intro">SG SERVO(주)는 서보밸브·비례밸브 등 모션 제어에 쓰이는 제품을 제조합니다. 기업 담당자가 주요 제품과 가공·조립·시험 흐름을 소개합니다.</p>
-              <ol class="flow" aria-label="회의에서 확인할 제조공정 흐름"><li>작업지시</li><li class="focus-step">가공·공정검사</li><li>외주·조립</li><li>성능시험·최종검사</li></ol>
-              <p>이 흐름을 기준으로 대표 품목을 한 가지 고르고 실제 작업 순서를 확인합니다.</p>
-              <p class="note"><a href="https://www.sgservo.co.kr/">SG SERVO(주) 홈페이지</a></p>
-            </div>
-          </details>
-
-          <details class="agenda-item" id="purpose" open>
-            <summary><span class="number amber">03</span><span class="summary-copy"><strong>스마트공장 컨설팅 신청 목적</strong><small>신청 배경 · 현장 애로 · 기대 성과</small></span><span class="agenda-action" aria-hidden="true"></span></summary>
-            <div class="detail-body">
-              <p class="detail-intro">신청서에 적은 과제와 현재 현장의 애로를 대조하고, 이번 컨설팅에서 우선 개선할 범위를 합의합니다.</p>
-              <ul class="bullets">
-                <li>작업지시와 실적 취합, 검사 이력 조회 중 현장 담당자가 가장 많은 시간을 쓰는 일은 무엇입니까?</li>
-                <li>실제 설비가 바뀌거나 작업이 중단·재개될 때 어떤 기록이 빠지기 쉽습니까?</li>
-                <li>어떤 변화가 생기면 컨설팅 성과를 체감할 수 있습니까?</li>
-              </ul>
-              <h3 id="prep">수요기업 준비사항</h3>
-              <p>같은 대표 LOT의 작업지시서, 작업일보, 공정검사 기록을 각 1건 준비합니다. 현장 동선과 보호구, 촬영 가능 구역을 확인하고, 추가 자료의 범위는 회의에서 정합니다.</p>
-              <p class="note"><a href="resources.html#requests">기업 요청사항 · 신청서 검토 항목</a></p>
-            </div>
-          </details>
-
-          <details class="agenda-item" id="program" open>
-            <summary><span class="number mint">04</span><span class="summary-copy"><strong>’26~’27년 경남형 스마트공장 컨설팅 이해</strong><small>지원 내용 · 협약 기간 · 회차 운영</small></span><span class="agenda-action" aria-hidden="true"></span></summary>
-            <div class="detail-body">
-              <ul class="bullets">
-                <li><strong>지원 내용</strong> 전문가 매칭, 현장·공정 분석, 스마트공장 도입 방향과 구축 로드맵 수립을 지원합니다.</li>
-                <li><strong>수행기간</strong> 협약일 기준 6개월 계획입니다. 실제 협약·완료일은 협약서와 경남테크노파크 안내에서 확인합니다.</li>
-                <li><strong>방문 및 기록</strong> 첫 현장 방문부터 1회로 기록합니다. 방문시간, 수행일지, 증빙사진 및 서명·날인을 확인합니다.</li>
-              </ul>
-              <p class="note"><a href="https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127204">경남형 스마트공장 컨설팅지원사업 참여기업 공고</a></p>
-            </div>
-          </details>
-
-          <details class="agenda-item" id="schedule" open>
-            <summary><span class="number blue">05</span><span class="summary-copy"><strong>SG서보 컨설팅 수행계획</strong><small>컨설턴트 2인 각 1~12회차 · 6개월 추진안</small></span><span class="agenda-action" aria-hidden="true"></span></summary>
-            <div class="detail-body">
-              <h3>전체 수행계획 · 컨설턴트 2인</h3>
-              <ul class="bullets">
-                <li><strong>박경부</strong> 1회차~12회차</li>
-                <li><strong>강사회</strong> 1회차~12회차</li>
-              </ul>
-              <p class="note">컨설턴트별 12회 계획입니다. 회차별 방문일과 공동·개별 수행 방식은 착수회의에서 협의합니다.</p>
-
-              <h3 id="scope">진단 범위</h3>
-              <p>가공공정의 작업지시·실적 입력, 실제 투입설비와 예외 작업 기록을 먼저 확인합니다. 이후 품목·LOT·공정·설비·작업시간·검사 결과를 연결할 범위와 ERP 기준정보 연계를 검토합니다.</p>
-
-              <h3>단계별 일정안</h3>
-              <table class="schedule-table phase-table">
-                <caption class="sr-only">협약일 기준 6개월 추진 일정과 산출물</caption>
-                <thead><tr><th scope="col">시기</th><th scope="col">단계 및 산출물</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row">1개월차</th><td><strong>현황 파악</strong><small>현장 인터뷰, 현황 진단 및 KPI 기준선 실측 착수</small></td></tr>
-                  <tr><th scope="row">2개월차</th><td><strong>공정·데이터 흐름 분석</strong><small>표준·예외 경로와 LOT 흐름, 현행 공정도</small></td></tr>
-                  <tr><th scope="row">3개월차</th><td><strong>데이터 수집·요구사항 정의</strong><small>수집 지점, 기준정보 및 기능 요구사항</small></td></tr>
-                  <tr><th scope="row">4개월차</th><td><strong>목표 생산관리 체계 설계</strong><small>목표 공정도, 생산·품질 이력 운영안</small></td></tr>
-                  <tr><th scope="row">5개월차</th><td><strong>시스템 연계·구축방안 설계</strong><small>ERP 연계, 현장 수집수단 및 구축 요구사항</small></td></tr>
-                  <tr><th scope="row">6개월차</th><td><strong>실행 로드맵·완료보고</strong><small>KPI, 구축 우선순위, 최종 보고서</small></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </details>
-
-          <details class="agenda-item" id="diagnosis" open>
-            <summary><span class="number amber">06</span><span class="summary-copy"><strong>현장순회</strong><small>가공·검사 흐름을 따라 대표 LOT 기록 대조</small></span><span class="agenda-action" aria-hidden="true"></span></summary>
-            <div class="detail-body">
-              <p class="detail-intro">작업지시 → 가공 → 공정검사 순으로 이동하며 같은 LOT의 지시서·작업일보·검사기록을 대조합니다.</p>
-              <ul class="bullets">
-                <li>작업지시는 누가 받고, 실적은 언제 어디에 입력합니까?</li>
-                <li>표준 경로와 실제 설비가 다르면 누가 승인하고 사유를 어디에 기록합니까?</li>
-                <li>LOT 분할·보류, 중단·재개, 재작업 중 한 사례의 이력을 어떻게 찾습니까?</li>
-                <li>검사 결과에서 작업지시·LOT·실제 설비로 거슬러 올라갈 수 있습니까?</li>
-              </ul>
-              <p class="note">초기 1~4회차에 실적 취합시간, 이력 추적시간, 누락·오류 및 데이터 확보율의 기준선을 측정할 표본과 출처를 정합니다.</p>
-            </div>
-          </details>
-
-          <details class="agenda-item" id="decisions" open>
-            <summary><span class="number mint">07</span><span class="summary-copy"><strong>토론 및 Q&A</strong><small>우선 진단 과제 · 자료 제공 담당자와 기한 · 2차 방문</small></span><span class="agenda-action" aria-hidden="true"></span></summary>
-            <div class="detail-body">
-              <ul class="bullets">
-                <li><strong>범위</strong> 우선 진단할 품목·LOT와 예외사례, 가공~품질 연계 범위를 합의합니다.</li>
-                <li><strong>자료</strong> 자료별 담당자·제공 기한·제공 방식과 열람·촬영 범위를 확인합니다.</li>
-                <li><strong>차기 일정</strong> 2차 현장진단 참석자와 후보 일정을 확인합니다. <a href="meeting-02.html">2차 회의 초안</a>의 일정은 미정입니다.</li>
-              </ul>
-              <p class="note">합의 멘트 “오늘 정한 자료별 담당자와 제출 기한을 한 번씩 확인하겠습니다. 오늘 확정하기 어려운 항목은 확인할 분과 회신 기한을 정하겠습니다.”</p>
-            </div>
-          </details>
-
-          <details class="agenda-item" id="results" open>
-            <summary><span class="number blue">08</span><span class="summary-copy"><strong>수행결과(1회차)</strong><small>확인 결과와 후속 조치 기록 · 작성 예정</small></span><span class="agenda-action" aria-hidden="true"></span></summary>
-            <div class="detail-body">
-              <p class="detail-intro">회의 종료 후 실제 확인한 내용과 합의 사항을 채웁니다. 현재는 기록 항목을 검토할 수 있습니다.</p>
-              <ul class="bullets">
-                <li><strong>현장 확인</strong> 실제 순회 공정, 대표 품목·LOT, 확인 자료 및 핵심 애로</li>
-                <li><strong>수행결과</strong> 확인한 사실, 남은 질문, 합의한 개선 방향</li>
-                <li><strong>후속 조치</strong> 자료별 담당자·기한·제공 방식, 2차 방문 일정 또는 회신 기한</li>
-              </ul>
-              <h3 id="records">수행일지 및 증빙</h3>
-              <p>실제 체류시각과 사진 촬영시각을 확인합니다. 컨설턴트와 수요기업 담당자가 함께 보이는 증빙사진을 최소 2매 남기고 서명·날인과 차기 계획을 확인합니다.</p>
-              <p class="note"><a href="resources.html#journals">1~12회차 수행일지 목록</a></p>
-            </div>
-          </details>
+          </nav>
         </div>
-      </section>
+      </div>
+    </div>
 
-      <aside class="sidebar" aria-label="킥오프 핵심 정보">
-        <section class="christmas-card" id="christmas-card" aria-label="컨설턴트와 크리스마스 캐럴">
-          <figure class="christmas-scene" id="christmas-scene">
-            <img src="assets/fireplace-welcome.png" width="1214" height="808" alt="벽난로 앞 빨간 머그잔과 팝콘" loading="lazy">
-            <figcaption><span>컨설턴트</span><strong>박경부, 강사회</strong></figcaption>
-          </figure>
-          <div class="christmas-controls">
-            <span class="carol-title">징글벨</span>
-            <audio id="christmas-audio" src="assets/jingle-bells.wav" preload="none" controls aria-label="징글벨 연주"></audio>
-            <div class="christmas-buttons">
-              <button type="button" id="carol-play" class="christmas-button" aria-controls="christmas-audio" hidden>캐럴 재생</button>
-              <button type="button" id="fireplace-motion" class="christmas-button" aria-controls="christmas-scene" hidden>화면 재생</button>
-            </div>
+    <div class="wrap home-content">
+      <div class="toolbar" aria-label="회의자료 도구" hidden>
+        <label class="search">
+          <span class="search-symbol" aria-hidden="true"></span>
+          <span class="sr-only">안건 검색</span>
+          <input id="agenda-search" type="search" placeholder="안건 검색 (예: LOT, 수행일지)" autocomplete="off" aria-controls="agenda-list">
+        </label>
+        <label class="jump">
+          <span class="sr-only">안건 바로가기</span>
+          <select id="agenda-jump">
+            <option value="">안건 바로가기</option>
+            <option value="kickoff">참석자 소개</option>
+            <option value="company">기업소개</option>
+            <option value="purpose">스마트공장 컨설팅 신청 목적</option>
+            <option value="program">’26~’27년 경남형 스마트공장 컨설팅 이해</option>
+            <option value="schedule">SG서보 컨설팅 수행계획</option>
+            <option value="diagnosis">현장순회</option>
+            <option value="decisions">토론 및 Q&A</option>
+            <option value="results">수행결과(1회차)</option>
+          </select>
+        </label>
+        <button type="button" id="print" class="button outline">인쇄 / PDF</button>
+      </div>
+
+      <div class="meeting-layout" id="agenda">
+        <section class="agenda" aria-labelledby="agenda-title">
+          <div class="section-heading"><h2 id="agenda-title">컨설팅 회의(1회차)</h2><p id="agenda-count" role="status"></p></div>
+          <p class="no-results" id="no-results" hidden>일치하는 안건이 없습니다. 다른 검색어를 입력해 주세요.</p>
+          <div id="agenda-list">
+            <details class="agenda-item" id="kickoff" open>
+              <summary><span class="number mint">01</span><span class="summary-copy"><strong>참석자 소개</strong><small>참석자와 역할 확인 · 컨설턴트 박경부, 강사회</small></span><span class="agenda-action" aria-hidden="true"></span></summary>
+              <div class="detail-body">
+                <ul class="bullets">
+                  <li><strong>수요기업</strong> 생산관리 총괄과 생산관리·가공·품질 담당자가 소속과 담당 업무를 소개합니다.</li>
+                  <li><strong>컨설턴트</strong> 박경부, 강사회가 이번 컨설팅의 역할과 참여 범위를 소개합니다.</li>
+                  <li><strong>운영 확인</strong> 현장 안내 담당자, 연락 창구, 자료 열람과 촬영 가능 범위를 확인합니다.</li>
+                </ul>
+                <p class="note">시작 멘트와 현장 질문은 <a href="kickoff-script.html">1차 착수회의 진행 대본</a>에서 바로 볼 수 있습니다.</p>
+              </div>
+            </details>
+
+            <details class="agenda-item" id="company" open>
+              <summary><span class="number blue">02</span><span class="summary-copy"><strong>기업소개</strong><small>SG SERVO(주) 사업과 대표 제품 · 제조공정 흐름</small></span><span class="agenda-action" aria-hidden="true"></span></summary>
+              <div class="detail-body">
+                <p class="detail-intro">SG SERVO(주)는 서보밸브·비례밸브 등 모션 제어에 쓰이는 제품을 제조합니다. 기업 담당자가 주요 제품과 가공·조립·시험 흐름을 소개합니다.</p>
+                <ol class="flow" aria-label="회의에서 확인할 제조공정 흐름"><li>작업지시</li><li class="focus-step">가공·공정검사</li><li>외주·조립</li><li>성능시험·최종검사</li></ol>
+                <p>이 흐름을 기준으로 대표 품목을 한 가지 고르고 실제 작업 순서를 확인합니다.</p>
+                <p class="note"><a href="https://www.sgservo.co.kr/">SG SERVO(주) 홈페이지</a></p>
+              </div>
+            </details>
+
+            <details class="agenda-item" id="purpose" open>
+              <summary><span class="number amber">03</span><span class="summary-copy"><strong>스마트공장 컨설팅 신청 목적</strong><small>신청 배경 · 현장 애로 · 기대 성과</small></span><span class="agenda-action" aria-hidden="true"></span></summary>
+              <div class="detail-body">
+                <p class="detail-intro">신청서에 적은 과제와 현재 현장의 애로를 대조하고, 이번 컨설팅에서 우선 개선할 범위를 합의합니다.</p>
+                <ul class="bullets">
+                  <li>작업지시와 실적 취합, 검사 이력 조회 중 현장 담당자가 가장 많은 시간을 쓰는 일은 무엇입니까?</li>
+                  <li>실제 설비가 바뀌거나 작업이 중단·재개될 때 어떤 기록이 빠지기 쉽습니까?</li>
+                  <li>어떤 변화가 생기면 컨설팅 성과를 체감할 수 있습니까?</li>
+                </ul>
+                <h3 id="prep">수요기업 준비사항</h3>
+                <p>같은 대표 LOT의 작업지시서, 작업일보, 공정검사 기록을 각 1건 준비합니다. 현장 동선과 보호구, 촬영 가능 구역을 확인하고, 추가 자료의 범위는 회의에서 정합니다.</p>
+                <p class="note"><a href="resources.html#requests">기업 요청사항 · 신청서 검토 항목</a></p>
+              </div>
+            </details>
+
+            <details class="agenda-item" id="program" open>
+              <summary><span class="number mint">04</span><span class="summary-copy"><strong>’26~’27년 경남형 스마트공장 컨설팅 이해</strong><small>지원 내용 · 협약 기간 · 회차 운영</small></span><span class="agenda-action" aria-hidden="true"></span></summary>
+              <div class="detail-body">
+                <ul class="bullets">
+                  <li><strong>지원 내용</strong> 전문가 매칭, 현장·공정 분석, 스마트공장 도입 방향과 구축 로드맵 수립을 지원합니다.</li>
+                  <li><strong>수행기간</strong> 협약일 기준 6개월 계획입니다. 실제 협약·완료일은 협약서와 경남테크노파크 안내에서 확인합니다.</li>
+                  <li><strong>방문 및 기록</strong> 첫 현장 방문부터 1회로 기록합니다. 방문시간, 수행일지, 증빙사진 및 서명·날인을 확인합니다.</li>
+                </ul>
+                <p class="note"><a href="https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127204">경남형 스마트공장 컨설팅지원사업 참여기업 공고</a></p>
+              </div>
+            </details>
+
+            <details class="agenda-item" id="schedule" open>
+              <summary><span class="number blue">05</span><span class="summary-copy"><strong>SG서보 컨설팅 수행계획</strong><small>컨설턴트 2인 각 1~12회차 · 6개월 추진안</small></span><span class="agenda-action" aria-hidden="true"></span></summary>
+              <div class="detail-body">
+                <h3>전체 수행계획 · 컨설턴트 2인</h3>
+                <ul class="bullets">
+                  <li><strong>박경부</strong> 1회차~12회차</li>
+                  <li><strong>강사회</strong> 1회차~12회차</li>
+                </ul>
+                <p class="note">컨설턴트별 12회 계획입니다. 회차별 방문일과 공동·개별 수행 방식은 착수회의에서 협의합니다.</p>
+
+                <h3 id="scope">진단 범위</h3>
+                <p>가공공정의 작업지시·실적 입력, 실제 투입설비와 예외 작업 기록을 먼저 확인합니다. 이후 품목·LOT·공정·설비·작업시간·검사 결과를 연결할 범위와 ERP 기준정보 연계를 검토합니다.</p>
+
+                <h3>단계별 일정안</h3>
+                <table class="schedule-table phase-table">
+                  <caption class="sr-only">협약일 기준 6개월 추진 일정과 산출물</caption>
+                  <thead><tr><th scope="col">시기</th><th scope="col">단계 및 산출물</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">1개월차</th><td><strong>현황 파악</strong><small>현장 인터뷰, 현황 진단 및 KPI 기준선 실측 착수</small></td></tr>
+                    <tr><th scope="row">2개월차</th><td><strong>공정·데이터 흐름 분석</strong><small>표준·예외 경로와 LOT 흐름, 현행 공정도</small></td></tr>
+                    <tr><th scope="row">3개월차</th><td><strong>데이터 수집·요구사항 정의</strong><small>수집 지점, 기준정보 및 기능 요구사항</small></td></tr>
+                    <tr><th scope="row">4개월차</th><td><strong>목표 생산관리 체계 설계</strong><small>목표 공정도, 생산·품질 이력 운영안</small></td></tr>
+                    <tr><th scope="row">5개월차</th><td><strong>시스템 연계·구축방안 설계</strong><small>ERP 연계, 현장 수집수단 및 구축 요구사항</small></td></tr>
+                    <tr><th scope="row">6개월차</th><td><strong>실행 로드맵·완료보고</strong><small>KPI, 구축 우선순위, 최종 보고서</small></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+
+            <details class="agenda-item" id="diagnosis" open>
+              <summary><span class="number amber">06</span><span class="summary-copy"><strong>현장순회</strong><small>가공·검사 흐름을 따라 대표 LOT 기록 대조</small></span><span class="agenda-action" aria-hidden="true"></span></summary>
+              <div class="detail-body">
+                <p class="detail-intro">작업지시 → 가공 → 공정검사 순으로 이동하며 같은 LOT의 지시서·작업일보·검사기록을 대조합니다.</p>
+                <ul class="bullets">
+                  <li>작업지시는 누가 받고, 실적은 언제 어디에 입력합니까?</li>
+                  <li>표준 경로와 실제 설비가 다르면 누가 승인하고 사유를 어디에 기록합니까?</li>
+                  <li>LOT 분할·보류, 중단·재개, 재작업 중 한 사례의 이력을 어떻게 찾습니까?</li>
+                  <li>검사 결과에서 작업지시·LOT·실제 설비로 거슬러 올라갈 수 있습니까?</li>
+                </ul>
+                <p class="note">초기 1~4회차에 실적 취합시간, 이력 추적시간, 누락·오류 및 데이터 확보율의 기준선을 측정할 표본과 출처를 정합니다.</p>
+              </div>
+            </details>
+
+            <details class="agenda-item" id="decisions" open>
+              <summary><span class="number mint">07</span><span class="summary-copy"><strong>토론 및 Q&A</strong><small>우선 진단 과제 · 자료 제공 담당자와 기한 · 2차 방문</small></span><span class="agenda-action" aria-hidden="true"></span></summary>
+              <div class="detail-body">
+                <ul class="bullets">
+                  <li><strong>범위</strong> 우선 진단할 품목·LOT와 예외사례, 가공~품질 연계 범위를 합의합니다.</li>
+                  <li><strong>자료</strong> 자료별 담당자·제공 기한·제공 방식과 열람·촬영 범위를 확인합니다.</li>
+                  <li><strong>차기 일정</strong> 2차 현장진단 참석자와 후보 일정을 확인합니다. <a href="meeting-02.html">2차 회의 초안</a>의 일정은 미정입니다.</li>
+                </ul>
+                <p class="note">합의 멘트 “오늘 정한 자료별 담당자와 제출 기한을 한 번씩 확인하겠습니다. 오늘 확정하기 어려운 항목은 확인할 분과 회신 기한을 정하겠습니다.”</p>
+              </div>
+            </details>
+
+            <details class="agenda-item" id="results" open>
+              <summary><span class="number blue">08</span><span class="summary-copy"><strong>수행결과(1회차)</strong><small>확인 결과와 후속 조치 기록 · 작성 예정</small></span><span class="agenda-action" aria-hidden="true"></span></summary>
+              <div class="detail-body">
+                <p class="detail-intro">회의 종료 후 실제 확인한 내용과 합의 사항을 채웁니다. 현재는 기록 항목을 검토할 수 있습니다.</p>
+                <ul class="bullets">
+                  <li><strong>현장 확인</strong> 실제 순회 공정, 대표 품목·LOT, 확인 자료 및 핵심 애로</li>
+                  <li><strong>수행결과</strong> 확인한 사실, 남은 질문, 합의한 개선 방향</li>
+                  <li><strong>후속 조치</strong> 자료별 담당자·기한·제공 방식, 2차 방문 일정 또는 회신 기한</li>
+                </ul>
+                <h3 id="records">수행일지 및 증빙</h3>
+                <p>실제 체류시각과 사진 촬영시각을 확인합니다. 컨설턴트와 수요기업 담당자가 함께 보이는 증빙사진을 최소 2매 남기고 서명·날인과 차기 계획을 확인합니다.</p>
+                <p class="note"><a href="resources.html#journals">1~12회차 수행일지 목록</a></p>
+              </div>
+            </details>
           </div>
-          <p class="carol-error" id="carol-error" role="status" hidden>재생하지 못했습니다. 잠시 후 다시 눌러 주세요.</p>
         </section>
-        <section class="decisions-card" aria-labelledby="decision-title">
-          <p class="marker"><span aria-hidden="true"></span> 12.10 킥오프</p>
-          <h2 id="decision-title">오늘 합의할 사항</h2>
-          <ol>
-            <li><strong>진단 대상</strong><span>대표 품목·LOT와 예외사례</span></li>
-            <li><strong>자료와 담당자</strong><span>제공 범위·기한과 촬영 가능 구역</span></li>
-            <li><strong>2차 방문</strong><span>일시·참석자와 현장 검증 범위</span></li>
-          </ol>
-          <a href="#decisions">합의 안건 보기 <span aria-hidden="true">↗</span></a>
-        </section>
-        <section class="snapshot" aria-labelledby="visit-title">
-          <h2 id="visit-title">1차 방문 운영 기준</h2>
-          <dl>
-            <div><dt>회차 인정</dt><dd>정식 1회</dd></div>
-            <div><dt>1일 수행시간</dt><dd>최대 4시간</dd></div>
-            <div><dt>현장 증빙사진</dt><dd>최소 2매</dd></div>
-            <div><dt>수행일지</dt><dd>서명·날인 확인</dd></div>
-          </dl>
-          <a href="#records">수행일지 기준 보기 <span aria-hidden="true">→</span></a>
-        </section>
-      </aside>
-    </div>
 
-    <footer class="footer">
-      <div><strong>에스지서보(주) · 1차 킥오프 회의</strong><p>근거 자료 · 경남TP 컨설팅 진행 안내(2026. 12. 4.) · 전문가 모집 공고 제2026-157호 · 에스지서보(주) 신청서 및 수행계획서</p></div>
-      <a href="#top">맨 위로 <span aria-hidden="true">↑</span></a>
-    </footer>
+        <aside class="sidebar" aria-label="킥오프 핵심 정보">
+          <section class="christmas-card" id="christmas-card" aria-label="컨설턴트와 크리스마스 캐럴">
+            <figure class="christmas-scene" id="christmas-scene">
+              <img src="assets/fireplace-welcome.png" width="1214" height="808" alt="벽난로 앞 빨간 머그잔과 팝콘" loading="lazy">
+              <figcaption><span>컨설턴트</span><strong>박경부, 강사회</strong></figcaption>
+            </figure>
+            <div class="christmas-controls">
+              <span class="carol-title">징글벨</span>
+              <audio id="christmas-audio" src="assets/jingle-bells.wav" preload="none" controls aria-label="징글벨 연주"></audio>
+              <div class="christmas-buttons">
+                <button type="button" id="carol-play" class="christmas-button" aria-controls="christmas-audio" hidden>캐럴 재생</button>
+                <button type="button" id="fireplace-motion" class="christmas-button" aria-controls="christmas-scene" hidden>화면 재생</button>
+              </div>
+            </div>
+            <p class="carol-error" id="carol-error" role="status" hidden>재생하지 못했습니다. 잠시 후 다시 눌러 주세요.</p>
+          </section>
+          <section class="decisions-card" aria-labelledby="decision-title">
+            <p class="marker"><span aria-hidden="true"></span> 12.10 킥오프</p>
+            <h2 id="decision-title">오늘 합의할 사항</h2>
+            <ol>
+              <li><strong>진단 대상</strong><span>대표 품목·LOT와 예외사례</span></li>
+              <li><strong>자료와 담당자</strong><span>제공 범위·기한과 촬영 가능 구역</span></li>
+              <li><strong>2차 방문</strong><span>일시·참석자와 현장 검증 범위</span></li>
+            </ol>
+            <a href="#decisions">합의 안건 보기 <span aria-hidden="true">↗</span></a>
+          </section>
+          <section class="snapshot" aria-labelledby="visit-title">
+            <h2 id="visit-title">1차 방문 운영 기준</h2>
+            <dl>
+              <div><dt>회차 인정</dt><dd>정식 1회</dd></div>
+              <div><dt>1일 수행시간</dt><dd>최대 4시간</dd></div>
+              <div><dt>현장 증빙사진</dt><dd>최소 2매</dd></div>
+              <div><dt>수행일지</dt><dd>서명·날인 확인</dd></div>
+            </dl>
+            <a href="#records">수행일지 기준 보기 <span aria-hidden="true">→</span></a>
+          </section>
+        </aside>
+      </div>
+
+      <footer class="footer">
+        <div><strong>에스지서보(주) · 1차 킥오프 회의</strong><p>근거 자료 · 경남TP 컨설팅 진행 안내(2026. 12. 4.) · 전문가 모집 공고 제2026-157호 · 에스지서보(주) 신청서 및 수행계획서</p></div>
+        <a href="#top">맨 위로 <span aria-hidden="true">↑</span></a>
+      </footer>
+    </div>
   </main>
 </body>
 </html>

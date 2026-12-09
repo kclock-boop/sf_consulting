@@ -65,6 +65,10 @@ button, select { cursor: pointer; }
 .home-brandline .brand { padding: 3px 5px; background: var(--paper); border-radius: 6px; }
 .home-program { padding: 4px 7px; border-radius: 5px; background: #dbeaf7; color: #214766; font-size: 13px; font-weight: 750; line-height: 1.4; }
 .home-hero .hero-copy h1 { margin-top: 0; }
+.home-main { display: flow-root; background: #f5f6f8; }
+.home-navigation { display: flow-root; background: #dcebf8; border-bottom: 1px solid #b9d1e5; }
+.home-navigation .consulting-menu-banner { margin-bottom: 10px; }
+.home-content .toolbar { margin-top: 9px; }
 .home-meeting-tools { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 7px 14px; margin-top: 8px; }
 .home-meeting-tools .masthead-link { display: inline-flex; align-items: center; min-height: 38px; margin-left: 0; }
 .eyebrow, .marker { display: flex; align-items: center; gap: 9px; color: var(--teal); font-size: 13px; font-weight: 800; letter-spacing: .02em; }
@@ -520,10 +524,11 @@ button, select { cursor: pointer; }
   body { color: #142b3a; background: white; font-size: 10pt; }
   .wrap { width: 100%; }
   .masthead { background: white; }
+  .home-main { background: white; }
   .masthead, .home-hero { border-top: 0; }
   .masthead-inner { display: flex; min-height: 0; padding-bottom: 3mm; }
   .brand img { width: 26mm; }
-  .hero-art, .hero .eyebrow span, .hero .button, .carol-jump, .masthead-link, .meeting-nav, .home-meeting-tools, .consulting-menu-banner, .section-nav, .toolbar, .sidebar, #agenda-count, .no-results, .agenda-action, .footer a, .skip { display: none !important; }
+  .hero-art, .hero .eyebrow span, .hero .button, .carol-jump, .masthead-link, .meeting-nav, .home-navigation, .consulting-menu-banner, .section-nav, .toolbar, .sidebar, #agenda-count, .no-results, .agenda-action, .footer a, .skip { display: none !important; }
   .hero, .hero-description, .hero .eyebrow, .hero-status, .hero h1 strong { color: var(--ink); background: white; }
   .hero-inner, .home-hero .hero-inner { display: block; min-height: 0; padding-block: 4mm 2mm; }
   .home-brandline { margin-bottom: 2mm; }
