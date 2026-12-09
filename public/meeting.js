@@ -158,6 +158,30 @@ function setupMeetingChecklist() {
 
 setupMeetingChecklist();
 
+const infographicTrigger = document.querySelector('.agenda-infographic-trigger');
+const infographicDialog = document.querySelector('#agenda-infographic-dialog');
+
+if (infographicTrigger && typeof infographicDialog?.showModal === 'function') {
+  const sizeButton = infographicDialog.querySelector('#agenda-infographic-size');
+  const imageArea = infographicDialog.querySelector('.agenda-infographic-scroll');
+  infographicTrigger.setAttribute('aria-haspopup', 'dialog');
+  infographicTrigger.setAttribute('aria-controls', infographicDialog.id);
+
+  infographicTrigger.addEventListener('click', (event) => {
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    sizeButton.setAttribute('aria-pressed', 'false');
+    imageArea.classList.remove('is-original-size');
+    infographicDialog.showModal();
+    imageArea.scrollTo(0, 0);
+  });
+
+  sizeButton.addEventListener('click', () => {
+    const originalSize = imageArea.classList.toggle('is-original-size');
+    sizeButton.setAttribute('aria-pressed', String(originalSize));
+  });
+}
+
 const carol = document.querySelector('#christmas-audio');
 const carolPlay = document.querySelector('#carol-play');
 const carolError = document.querySelector('#carol-error');
