@@ -61,6 +61,8 @@ button, select { cursor: pointer; }
 .button.primary { color: #fff; background: var(--teal); }
 .button.primary:hover { background: #084c45; }
 .button.primary span { font-size: 17px; line-height: 1; }
+.button.facilitator-link { border-color: #abc8c1; color: var(--teal); background: #fff; }
+.button.facilitator-link:hover { border-color: #7ba5a2; background: #eef8f5; }
 .hero time, .hero-status { border: 1px solid #d5e4e9; border-radius: 7px; padding: 6px 10px; color: #254455; background: #ffffffd9; font-size: 13px; font-weight: 800; white-space: nowrap; }
 .hero time span { margin-left: 4px; font-size: 13px; color: var(--muted); }
 .carol-jump { display: none; color: var(--teal); font-size: 13px; font-weight: 800; text-underline-offset: 3px; }
