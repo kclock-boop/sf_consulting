@@ -42,9 +42,13 @@ button, select { cursor: pointer; }
 .meeting-options a:focus-visible { outline-offset: -2px; }
 .meeting-options [aria-current="page"] { background: #e2f4ed; color: var(--teal); font-weight: 850; }
 
-.hero { color: var(--ink); background: linear-gradient(115deg, #fbfdff, #eff7f9 72%, #e8f3f5); border-bottom: 1px solid #dbe7eb; }
-.hero-media { display: block; width: 100%; height: auto; border: 1px solid #d3e2e7; border-radius: 12px; background: white; box-shadow: 0 9px 24px #15384612; }
-.hero-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr); align-items: center; gap: 34px; padding-block: 32px; }
+.hero { position: relative; isolation: isolate; color: var(--ink); background: #f7fbfc; border-bottom: 1px solid #dbe7eb; }
+.hero-art { position: absolute; inset: 0; z-index: -1; overflow: hidden; container-type: size; }
+/* Bottom-align the capture at the banner's aspect ratio to keep its navigation out of view. */
+.hero-art img { position: absolute; display: block; right: 0; bottom: 0; width: max(100cqw, 552cqh); height: auto; }
+.hero-art::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #f7fbfc 44%, rgb(247 251 252 / 92%) 49%, rgb(247 251 252 / 35%) 63%, transparent 74%); }
+.hero-inner { display: flex; align-items: center; min-height: 390px; padding-block: 32px; }
+.hero-copy { max-inline-size: min(100%, 560px); }
 .eyebrow, .marker { display: flex; align-items: center; gap: 9px; color: var(--teal); font-size: 13px; font-weight: 800; letter-spacing: .02em; }
 .eyebrow span, .marker span { width: 7px; height: 7px; border-radius: 2px; background: #278c7d; box-shadow: 0 0 0 4px #bce7da; }
 .hero h1 { margin-top: 12px; font-size: clamp(34px, 4.5vw, 68px); line-height: 1.1; letter-spacing: -.075em; font-weight: 700; }
@@ -146,7 +150,8 @@ button, select { cursor: pointer; }
   .wrap { width: calc(100% - 48px); }
   .meeting-layout { grid-template-columns: minmax(0, 1fr) minmax(230px, 31%); gap: 14px; }
   .decisions-card, .snapshot { padding: 16px; }
-  .hero-inner { gap: 22px; }
+  .hero-copy { max-inline-size: min(68%, 480px); }
+  .hero-art::after { background: linear-gradient(90deg, #f7fbfc 44%, rgb(247 251 252 / 94%) 56%, rgb(247 251 252 / 64%) 71%, transparent 92%); }
 }
 
 @media (max-width: 650px) {
@@ -156,8 +161,10 @@ button, select { cursor: pointer; }
   .brand img { width: 105px; }
   .masthead-link { display: none; }
   .meeting-nav { grid-row: 1; grid-column: 2; }
-  .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-block: 24px 20px; }
-  .hero-media { border-radius: 8px; }
+  .hero-inner { min-height: 0; padding-block: 24px 119px; }
+  .hero-copy { max-inline-size: 100%; }
+  .hero-art img { right: auto; left: 50%; transform: translateX(-74%); }
+  .hero-art::after { background: linear-gradient(180deg, #f7fbfc 22%, rgb(247 251 252 / 94%) 53%, rgb(247 251 252 / 85%) 64%, rgb(247 251 252 / 25%) 84%, transparent); }
   .hero h1 { font-size: clamp(31px, 8.5vw, 49px); margin-top: 10px; }
   .hero-description { font-size: 14px; margin-top: 14px; }
   .hero-actions { margin-top: 17px; gap: 9px 14px; }
@@ -184,9 +191,10 @@ button, select { cursor: pointer; }
   .masthead { background: white; }
   .masthead-inner { display: flex; min-height: 0; padding-bottom: 3mm; }
   .brand img { width: 26mm; }
-  .hero-media, .hero .eyebrow span, .hero .button, .masthead-link, .meeting-nav, .toolbar, .sidebar, #agenda-count, .no-results, .chevron, .footer a, .skip { display: none !important; }
+  .hero-art, .hero .eyebrow span, .hero .button, .masthead-link, .meeting-nav, .toolbar, .sidebar, #agenda-count, .no-results, .chevron, .footer a, .skip { display: none !important; }
   .hero, .hero-description, .hero .eyebrow, .hero time, .hero time span, .hero-status, .hero h1 strong { color: var(--ink); background: white; }
-  .hero-inner { display: block; padding-block: 4mm 2mm; }
+  .hero-inner { display: block; min-height: 0; padding-block: 4mm 2mm; }
+  .hero-copy { max-inline-size: 100%; }
   .hero h1 { font-size: 25pt; margin-top: 2mm; }
   .hero h1 br { display: none; }
   .hero h1 strong { margin-left: .25em; }
