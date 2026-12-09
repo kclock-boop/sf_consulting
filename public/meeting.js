@@ -115,12 +115,18 @@ function setupMeetingChecklist() {
   }));
 
   const progress = document.querySelector('#agenda-progress');
+  const progressBar = document.querySelector('#agenda-progress-bar');
 
   function updateChecklistProgress() {
     if (!progress) return;
     const completed = checklist.filter(({ checkbox }) => checkbox.checked).length;
     progress.textContent = '확인 완료 ' + completed + '/' + checklist.length;
-    progress.hidden = false;
+    if (progressBar) {
+      progressBar.max = checklist.length || 1;
+      progressBar.value = completed;
+      progressBar.classList.toggle('is-complete', completed > 0 && completed === checklist.length);
+    }
+    progress.parentElement.hidden = false;
   }
 
   function restoreChecks() {

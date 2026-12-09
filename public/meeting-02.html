@@ -89,7 +89,10 @@
           <h2 id="agenda-title">2차 회의 프로그램</h2>
           <div class="agenda-status">
             <p id="agenda-count" role="status"></p>
-            <p class="agenda-progress" id="agenda-progress" role="status" hidden></p>
+            <div class="agenda-progress" hidden>
+              <p id="agenda-progress" role="status"></p>
+              <progress id="agenda-progress-bar" value="0" max="1" aria-label="확인 진행률"></progress>
+            </div>
           </div>
         </div>
         <p class="no-results" id="no-results" hidden>일치하는 안건이 없습니다. 다른 검색어를 입력해 주세요.</p>
