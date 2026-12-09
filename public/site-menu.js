@@ -2,8 +2,8 @@
   const nav = document.querySelector('.section-nav-inner');
   if (!nav) return;
 
-  const journalLinks = (first, last) => Array.from({ length: last - first + 1 }, (_, index) => {
-    const round = first + index;
+  const journalLinks = Array.from({ length: 12 }, (_, index) => {
+    const round = index + 1;
     return [`${round}회차`, `resources.html#journal-${String(round).padStart(2, '0')}`];
   });
 
@@ -81,8 +81,7 @@
       icon: 'journals',
       description: '1~12회차의 수행일지와 기록 기준을 확인합니다.',
       groups: [
-        ['1~6회차', journalLinks(1, 6)],
-        ['7~12회차', journalLinks(7, 12)],
+        ['회차 바로가기', journalLinks, 'round-tiles'],
         ['일지와 증빙', [
           ['수행일지 전체', 'resources.html#journals'],
           ['수행일지 및 증빙 기준', './#records'],
@@ -95,9 +94,10 @@
   const current = new URL(location.href);
   const pagePath = (url) => url.pathname.replace(/\/index(?:\.html)?$/, '/').replace(/\.html$/, '').replace(/\/$/, '');
 
-  function renderGroup([title, links]) {
+  function renderGroup([title, links, layout]) {
     const group = document.createElement('div');
     group.className = 'site-menu-group';
+    if (layout) group.classList.add(layout);
     const heading = document.createElement('h3');
     heading.textContent = title;
     const list = document.createElement('ul');
