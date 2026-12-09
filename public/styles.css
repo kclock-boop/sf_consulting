@@ -49,55 +49,6 @@ button, select { cursor: pointer; }
 .hero-art::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #f7fbfc 44%, rgb(247 251 252 / 92%) 49%, rgb(247 251 252 / 35%) 63%, transparent 74%); }
 .hero-inner { display: flex; align-items: center; min-height: 330px; padding-block: 26px; }
 .hero-copy { max-inline-size: min(100%, 560px); }
-.hero-winter { background: #eaf5ff; }
-.hero-winter .hero-inner { min-height: 384px; }
-.hero-winter .hero-art img {
-  width: clamp(590px, 64%, 1120px);
-  mask-image: linear-gradient(90deg, transparent, #000 13%);
-}
-.hero-winter .hero-art::after {
-  background: linear-gradient(90deg, #eaf5ff 29%, rgb(234 245 255 / 96%) 36%, rgb(234 245 255 / 68%) 45%, transparent 57%);
-}
-.winter-snow { display: none; position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-.hero-winter[data-snow="on"] .winter-snow { display: block; }
-.winter-snow::before, .winter-snow::after {
-  content: '';
-  position: absolute;
-  inset: calc(-1 * var(--snow-step)) -18px 0;
-  background-size: var(--snow-tile-width) var(--snow-step);
-  animation: winter-snow-fall var(--snow-duration) linear infinite;
-}
-.winter-snow::before {
-  --snow-tile-width: 270px;
-  --snow-step: 190px;
-  --snow-duration: 18s;
-  --snow-drift: 9px;
-  background-image:
-    radial-gradient(circle at 22px 37px, #fff 0 1.3px, transparent 2.2px),
-    radial-gradient(circle at 109px 148px, #fff 0 1px, transparent 2px),
-    radial-gradient(circle at 173px 73px, #fff 0 1.5px, transparent 2.5px),
-    radial-gradient(circle at 248px 120px, #fff 0 1px, transparent 2px);
-  opacity: .72;
-  animation-delay: -7s;
-}
-.winter-snow::after {
-  --snow-tile-width: 340px;
-  --snow-step: 235px;
-  --snow-duration: 28s;
-  --snow-drift: -11px;
-  background-image:
-    radial-gradient(circle at 47px 121px, #fff 0 1.6px, transparent 2.6px),
-    radial-gradient(circle at 137px 26px, #fff 0 1px, transparent 1.9px),
-    radial-gradient(circle at 211px 171px, #fff 0 1.5px, transparent 2.4px),
-    radial-gradient(circle at 314px 70px, #fff 0 1px, transparent 1.9px);
-  opacity: .43;
-  animation-delay: -19s;
-}
-@keyframes winter-snow-fall {
-  from { transform: translate3d(0, 0, 0); }
-  50% { transform: translate3d(var(--snow-drift), calc(var(--snow-step) / 2), 0); }
-  to { transform: translate3d(0, var(--snow-step), 0); }
-}
 .eyebrow, .marker { display: flex; align-items: center; gap: 9px; color: var(--teal); font-size: 13px; font-weight: 800; letter-spacing: .02em; }
 .eyebrow span, .marker span { width: 7px; height: 7px; border-radius: 2px; background: #278c7d; box-shadow: 0 0 0 4px #bce7da; }
 .hero h1 { margin-top: 9px; font-size: clamp(34px, 4.1vw, 62px); line-height: 1.07; letter-spacing: -.075em; font-weight: 750; }
@@ -112,10 +63,6 @@ button, select { cursor: pointer; }
 .button.primary span { font-size: 17px; line-height: 1; }
 .button.facilitator-link { border-color: #abc8c1; color: var(--teal); background: #fff; }
 .button.facilitator-link:hover { border-color: #7ba5a2; background: #eef8f5; }
-.button.snow-toggle { gap: 6px; padding-inline: 10px; border-color: #c5d9e7; color: #254455; background: #fff; }
-.button.snow-toggle:hover { border-color: #8eafc8; background: #f5faff; }
-.snow-status { padding: 1px 5px; border-radius: 4px; background: #edf2f6; font-size: 11px; }
-.snow-toggle[aria-pressed="true"] .snow-status { background: #dfeffc; color: #174b76; }
 .hero time, .hero-status { border: 1px solid #d5e4e9; border-radius: 7px; padding: 6px 10px; color: #254455; background: #ffffffd9; font-size: 13px; font-weight: 800; white-space: nowrap; }
 .hero time span { margin-left: 4px; font-size: 13px; color: var(--muted); }
 .carol-jump { display: none; color: var(--teal); font-size: 13px; font-weight: 800; text-underline-offset: 3px; }
@@ -393,7 +340,6 @@ button, select { cursor: pointer; }
   .decisions-card, .snapshot { padding: 16px; }
   .hero-copy { max-inline-size: min(68%, 480px); }
   .hero-art::after { background: linear-gradient(90deg, #f7fbfc 44%, rgb(247 251 252 / 94%) 56%, rgb(247 251 252 / 64%) 71%, transparent 92%); }
-  .hero-winter .hero-art::after { background: linear-gradient(90deg, #eaf5ff 27%, rgb(234 245 255 / 96%) 41%, rgb(234 245 255 / 75%) 56%, transparent 76%); }
 }
 
 @media (max-width: 650px) {
@@ -407,9 +353,6 @@ button, select { cursor: pointer; }
   .hero-copy { max-inline-size: 100%; }
   .hero-art img { right: auto; left: 50%; transform: translateX(-74%); }
   .hero-art::after { background: linear-gradient(180deg, #f7fbfc 22%, rgb(247 251 252 / 94%) 53%, rgb(247 251 252 / 85%) 64%, rgb(247 251 252 / 25%) 84%, transparent); }
-  .hero-winter .hero-inner { min-height: 0; padding-bottom: 156px; }
-  .hero-winter .hero-art img { right: auto; left: 0; width: max(100%, 520px); transform: none; mask-image: none; }
-  .hero-winter .hero-art::after { background: linear-gradient(180deg, #eaf5ff 25%, rgb(234 245 255 / 92%) 52%, rgb(234 245 255 / 70%) 64%, transparent 83%); }
   .hero h1 { font-size: clamp(31px, 8.5vw, 49px); margin-top: 10px; }
   .hero-description { font-size: 14px; margin-top: 14px; }
   .hero-actions { margin-top: 14px; gap: 8px; }
@@ -451,7 +394,6 @@ button, select { cursor: pointer; }
   .hero-art, .hero .eyebrow span, .hero .button, .carol-jump, .masthead-link, .meeting-nav, .section-nav, .toolbar, .sidebar, #agenda-count, .no-results, .agenda-action, .footer a, .skip { display: none !important; }
   .hero, .hero-description, .hero .eyebrow, .hero time, .hero time span, .hero-status, .hero h1 strong { color: var(--ink); background: white; }
   .hero-inner { display: block; min-height: 0; padding-block: 4mm 2mm; }
-  .hero-winter .hero-inner { min-height: 0; padding-bottom: 2mm; }
   .hero-copy { max-inline-size: 100%; }
   .hero h1 { font-size: 25pt; margin-top: 2mm; }
   .hero h1 br { display: none; }
