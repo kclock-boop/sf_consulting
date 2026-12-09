@@ -396,7 +396,16 @@ button, select { cursor: pointer; }
 .diagnostic-table :is(th, td):last-child, .phase-table :is(th, td):last-child { text-align: left; white-space: normal; }
 @media screen {
   .detail-body > * + * { margin-block-start: 18px; }
-  .detail-body > h3 { margin-block: 20px 8px; }
+  .detail-body > h3 {
+    margin-block: 20px 8px;
+    padding-block-end: 5px;
+    border-block-end: 1px solid #b9d1e5;
+  }
+  .detail-body .running-order dd > strong + span {
+    margin-block-start: 3px;
+    padding-block-start: 5px;
+    border-block-start: 1px solid #b9d1e5;
+  }
   .detail-body > h3 + * { margin-block-start: 0; }
   .detail-body > :is(.detail-intro, .flow) { margin-block-end: 0; }
   .detail-body .bullets li + li { margin-block-start: 9px; }
