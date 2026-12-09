@@ -26,6 +26,8 @@ button, select { cursor: pointer; }
 .brand { display: inline-flex; align-items: center; flex: none; border-radius: 4px; }
 .brand img { display: block; width: 137px; height: auto; }
 .masthead-program { padding-left: 19px; border-left: 1px solid #d6e2e6; color: #445e6e; font-size: 13px; font-weight: 650; }
+.masthead-program, .home-program, .home-title-link { text-decoration: none; }
+.masthead-program:hover, .home-program:hover, .home-title-link:hover { text-decoration: underline; text-underline-offset: .16em; }
 .masthead-link { margin-left: auto; font-size: 13px; font-weight: 750; color: var(--teal); white-space: nowrap; text-decoration: none; }
 .masthead-link:hover, .footer a:hover { text-decoration: underline; }
 .masthead-link span { margin-left: 3px; }
