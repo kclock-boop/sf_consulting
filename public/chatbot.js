@@ -4,6 +4,8 @@ const toolbar = document.querySelector('.toolbar');
 const printButton = toolbar?.querySelector('#print');
 
 if (toolbar && printButton && typeof window.HTMLDialogElement?.prototype.showModal === 'function') {
+  const docked = document.body.hasAttribute('data-chatbot-quick-launch');
+  const viewport = window.visualViewport;
   const dialog = document.createElement('dialog');
   dialog.id = 'smart-factory-chatbot';
   dialog.className = 'chatbot';
@@ -29,6 +31,14 @@ if (toolbar && printButton && typeof window.HTMLDialogElement?.prototype.showMod
   `;
   document.body.append(dialog);
 
+  function fitDockedChat() {
+    if (!dialog.open || !viewport) return;
+    const coveredBottom = Math.max(0, window.innerHeight - viewport.offsetTop - viewport.height);
+    dialog.style.setProperty('--chatbot-viewport-height', `${viewport.height}px`);
+    dialog.style.setProperty('--chatbot-viewport-bottom', `${coveredBottom}px`);
+    dialog.classList.toggle('chatbot-short', viewport.height < 350);
+  }
+
   function makeLauncher(label, className) {
     const button = document.createElement('button');
     button.type = 'button';
@@ -36,14 +46,20 @@ if (toolbar && printButton && typeof window.HTMLDialogElement?.prototype.showMod
     button.textContent = label;
     button.setAttribute('aria-haspopup', 'dialog');
     button.setAttribute('aria-controls', dialog.id);
-    button.addEventListener('click', () => dialog.showModal());
+    button.addEventListener('click', () => {
+      dialog.showModal();
+      if (docked) fitDockedChat();
+    });
     return button;
   }
 
   toolbar.classList.add('toolbar-with-chatbot');
   printButton.before(makeLauncher('스마트공장 챗봇', 'chatbot-launch'));
 
-  if (document.body.hasAttribute('data-chatbot-quick-launch')) {
+  if (docked) {
+    dialog.classList.add('chatbot-docked');
+    viewport?.addEventListener('resize', fitDockedChat);
+    viewport?.addEventListener('scroll', fitDockedChat);
     const quickLaunch = makeLauncher('챗봇', 'chatbot-fab');
     quickLaunch.setAttribute('aria-label', '스마트공장 챗봇 바로 열기');
     const icon = document.createElement('span');

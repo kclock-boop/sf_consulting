@@ -1,12 +1,17 @@
 .toolbar-with-chatbot { grid-template-columns: minmax(0, 1fr) minmax(135px, 178px) auto auto; }
 .chatbot-launch { min-width: 0; gap: 0; padding-inline: 13px; }
+[data-chatbot-quick-launch] {
+  --chatbot-edge-right: max(14px, env(safe-area-inset-right));
+  --chatbot-edge-bottom: max(14px, env(safe-area-inset-bottom));
+  --chatbot-button-height: 46px;
+}
 .button.chatbot-fab {
   position: fixed;
   z-index: 4;
-  right: max(14px, env(safe-area-inset-right));
-  bottom: max(14px, env(safe-area-inset-bottom));
+  right: var(--chatbot-edge-right);
+  bottom: var(--chatbot-edge-bottom);
   gap: 7px;
-  min-height: 46px;
+  min-height: var(--chatbot-button-height);
   padding-inline: 13px;
   border-color: #fff;
   border-radius: 999px;
@@ -40,7 +45,23 @@
   color: var(--ink);
   box-shadow: 0 18px 60px rgb(19 43 61 / 26%);
 }
+.chatbot.chatbot-docked {
+  --chatbot-panel-bottom: max(
+    var(--chatbot-edge-bottom),
+    calc(var(--chatbot-edge-bottom) + var(--chatbot-button-height) + 8px - var(--chatbot-viewport-bottom, 0px))
+  );
+  position: fixed;
+  inset: auto var(--chatbot-edge-right) calc(var(--chatbot-viewport-bottom, 0px) + var(--chatbot-panel-bottom)) auto;
+  width: min(530px, calc(100% - var(--chatbot-edge-right) - max(10px, env(safe-area-inset-left))));
+  height: min(650px, calc(var(--chatbot-viewport-height, 100dvh) - var(--chatbot-panel-bottom) - max(10px, env(safe-area-inset-top))));
+  max-width: none;
+  margin: 0;
+}
 .chatbot[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; }
+.chatbot[open].chatbot-short { grid-template-rows: auto minmax(0, 1fr) auto; }
+.chatbot-short :is(.chatbot-quick, .chatbot-header p) { display: none; }
+.chatbot-short .chatbot-header { padding-block: 7px; }
+.chatbot-short .chatbot-form { padding-block: 4px 7px; }
 .chatbot::backdrop { background: rgb(12 33 46 / 44%); }
 .chatbot-header {
   display: flex;
