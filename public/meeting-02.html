@@ -170,14 +170,17 @@
 
       <aside class="sidebar" aria-label="2차 현장진단 핵심 정보">
         <section class="christmas-card" id="christmas-card" aria-label="컨설턴트와 크리스마스 캐럴">
-          <figure class="christmas-scene">
+          <figure class="christmas-scene" id="christmas-scene">
             <img src="assets/fireplace-welcome.png" width="1214" height="808" alt="벽난로 앞 빨간 머그잔과 팝콘" loading="lazy">
             <figcaption><span>컨설턴트</span><strong>박경부, 강사회</strong></figcaption>
           </figure>
           <div class="christmas-controls">
             <span class="carol-title">징글벨</span>
             <audio id="christmas-audio" src="assets/jingle-bells.wav" preload="none" controls aria-label="징글벨 연주"></audio>
-            <button type="button" id="carol-play" class="carol-play" aria-controls="christmas-audio" hidden>캐럴 재생</button>
+            <div class="christmas-buttons">
+              <button type="button" id="carol-play" class="christmas-button" aria-controls="christmas-audio" hidden>캐럴 재생</button>
+              <button type="button" id="fireplace-motion" class="christmas-button" aria-controls="christmas-scene" hidden>화면 재생</button>
+            </div>
           </div>
           <p class="carol-error" id="carol-error" role="status" hidden>재생하지 못했습니다. 잠시 후 다시 눌러 주세요.</p>
         </section>

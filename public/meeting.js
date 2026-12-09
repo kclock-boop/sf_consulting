@@ -96,3 +96,22 @@ if (carol && carolPlay && carolError) {
   carol.hidden = true;
   carolPlay.hidden = false;
 }
+
+const christmasCard = document.querySelector('#christmas-card');
+const fireplaceButton = document.querySelector('#fireplace-motion');
+
+if (christmasCard && fireplaceButton) {
+  const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function setFireplaceMotion(playing) {
+    christmasCard.dataset.motion = playing ? 'playing' : 'paused';
+    fireplaceButton.textContent = playing ? '화면 일시정지' : '화면 재생';
+  }
+
+  fireplaceButton.addEventListener('click', () => {
+    setFireplaceMotion(christmasCard.dataset.motion !== 'playing');
+  });
+  motionPreference.addEventListener('change', (event) => setFireplaceMotion(!event.matches));
+  setFireplaceMotion(!motionPreference.matches);
+  fireplaceButton.hidden = false;
+}
