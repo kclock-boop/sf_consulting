@@ -360,7 +360,7 @@ button, select { cursor: pointer; }
 .number.amber { color: #704719; background: #f9efde; }
 .summary-copy { display: grid; gap: 1px; }
 .summary-copy strong { font-size: 16px; font-weight: 900; letter-spacing: -.045em; }
-.summary-copy small { color: var(--muted); font-size: 12.5px; line-height: 1.45; }
+.summary-copy small { color: var(--muted); font-size: 13.5px; line-height: 1.45; }
 .agenda-action { display: flex; align-items: center; justify-content: flex-end; gap: 7px; min-width: 48px; color: var(--teal); font-size: 12px; font-weight: 800; white-space: nowrap; }
 .agenda-action::before { content: '열기'; }
 .agenda-action::after { content: ''; width: 7px; height: 7px; margin: 0 2px 3px 0; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
@@ -515,7 +515,7 @@ button, select { cursor: pointer; }
   .agenda-item summary { min-height: 62px; gap: 9px; padding-right: 13px; }
   .number { width: 33px; height: 35px; }
   .summary-copy strong { font-size: 15px; }
-  .summary-copy small { font-size: 11.5px; }
+  .summary-copy small { font-size: 12.5px; }
   .detail-body { padding: 13px; }
   .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .schedule-table th, .schedule-table td { padding-inline: 5px; }
