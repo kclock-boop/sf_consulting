@@ -91,8 +91,23 @@
   ];
 
   const base = new URL('.', document.currentScript.src);
-  const current = new URL(location.href);
+  const initialPage = new URL(location.href);
   const pagePath = (url) => url.pathname.replace(/\/index(?:\.html)?$/, '/').replace(/\.html$/, '').replace(/\/$/, '');
+  const secondMeetingPath = pagePath(new URL('meeting-02.html', base));
+
+  function updateCurrentMenu() {
+    const current = new URL(location.href);
+    const path = pagePath(current);
+    const hash = current.hash || (path === secondMeetingPath ? '#agenda' : '');
+    for (const link of nav.querySelectorAll('.site-menu-group a')) {
+      const target = new URL(link.href);
+      if (target.origin === current.origin && pagePath(target) === path && target.hash === hash) {
+        link.setAttribute('aria-current', target.hash ? 'location' : 'page');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    }
+  }
 
   function renderGroup([title, links, layout]) {
     const group = document.createElement('div');
@@ -105,7 +120,7 @@
       const item = document.createElement('li');
       const link = document.createElement('a');
       const target = new URL(path, base);
-      const samePage = target.origin === current.origin && pagePath(target) === pagePath(current);
+      const samePage = target.origin === initialPage.origin && pagePath(target) === pagePath(initialPage);
       link.href = samePage && target.hash ? target.hash : target.href;
       link.textContent = label;
       item.append(link);
@@ -144,17 +159,24 @@
     panel.append(intro, columns);
     disclosure.append(summary, panel);
     disclosure.addEventListener('toggle', () => {
-      if (disclosure.open) panel.scrollIntoView({ block: 'nearest' });
+      if (disclosure.open) {
+        updateCurrentMenu();
+        panel.scrollIntoView({ block: 'nearest' });
+      }
     });
     return disclosure;
   }
 
   nav.replaceChildren(...menus.map(renderMenu));
+  updateCurrentMenu();
+  window.addEventListener('hashchange', updateCurrentMenu);
+  window.addEventListener('pageshow', updateCurrentMenu);
 
   document.addEventListener('click', (event) => {
     const openMenu = nav.querySelector('.site-menu[open]');
     if (openMenu && (!openMenu.contains(event.target) || event.target.closest('.site-menu-group a'))) {
       openMenu.open = false;
+      updateCurrentMenu();
     }
   });
 
