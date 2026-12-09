@@ -1,11 +1,13 @@
 :root {
   color-scheme: light;
   --ink: #132b3d;
-  --muted: #506679;
+  --muted: #405c73;
   --teal: #075c53;
-  --line: #d6e1e8;
+  --line: #c9dbe8;
   --paper: #fff;
-  --surface: #f1f6fa;
+  --surface: #e8f1f9;
+  --edge-accent: #285b90;
+  --hero-wash: 238 246 253;
   --font: 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', system-ui, sans-serif;
 }
 
@@ -22,6 +24,7 @@ button, select { cursor: pointer; }
 .skip:focus { position: fixed; z-index: 10; top: 12px; left: 12px; padding: 10px 16px; border-radius: 7px; color: var(--ink); background: white; }
 
 .masthead { background: var(--paper); border-bottom: 1px solid #d8e3e5; }
+.masthead, .home-hero { border-top: 4px solid var(--edge-accent); }
 .masthead-inner { min-height: 70px; display: flex; align-items: center; gap: 19px; }
 .brand { display: inline-flex; align-items: center; flex: none; border-radius: 4px; }
 .brand img { display: block; width: 137px; height: auto; }
@@ -44,11 +47,11 @@ button, select { cursor: pointer; }
 .meeting-options a:focus-visible { outline-offset: -2px; }
 .meeting-options [aria-current="page"] { background: #e2f4ed; color: var(--teal); font-weight: 850; }
 
-.hero { position: relative; isolation: isolate; color: var(--ink); background: #f7fbfc; border-bottom: 1px solid #dbe7eb; }
+.hero { position: relative; isolation: isolate; color: var(--ink); background: rgb(var(--hero-wash)); border-bottom: 1px solid var(--line); }
 .hero-art { position: absolute; inset: 0; z-index: -1; overflow: hidden; container-type: size; }
 /* Bottom-align the capture at the banner's aspect ratio to keep its navigation out of view. */
-.hero-art img { position: absolute; display: block; right: 0; bottom: 0; width: max(100cqw, 552cqh); height: auto; }
-.hero-art::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #f7fbfc 44%, rgb(247 251 252 / 92%) 49%, rgb(247 251 252 / 35%) 63%, transparent 74%); }
+.hero-art img { position: absolute; display: block; right: 0; bottom: 0; width: max(100cqw, 552cqh); height: auto; filter: saturate(1.1) contrast(1.06); }
+.hero-art::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(var(--hero-wash)) 44%, rgb(var(--hero-wash) / 90%) 49%, rgb(var(--hero-wash) / 26%) 63%, transparent 73%); }
 .hero-inner { display: flex; align-items: center; min-height: 330px; padding-block: 26px; }
 .hero-copy { max-inline-size: min(100%, 560px); }
 .home-hero .hero-inner {
@@ -60,7 +63,7 @@ button, select { cursor: pointer; }
 }
 .home-brandline { display: flex; align-items: center; gap: 12px; }
 .home-brandline .brand { padding: 3px 5px; background: var(--paper); border-radius: 6px; }
-.home-program { padding: 4px 7px; border-radius: 5px; background: #ffffffc9; color: #354f63; font-size: 13px; font-weight: 750; line-height: 1.4; }
+.home-program { padding: 4px 7px; border-radius: 5px; background: #dbeaf7; color: #214766; font-size: 13px; font-weight: 750; line-height: 1.4; }
 .home-hero .hero-copy h1 { margin-top: 0; }
 .home-meeting-tools { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 7px 14px; margin-top: 8px; }
 .home-meeting-tools .masthead-link { display: inline-flex; align-items: center; min-height: 38px; margin-left: 0; }
@@ -427,11 +430,23 @@ button, select { cursor: pointer; }
 .snapshot dl div { display: flex; justify-content: space-between; gap: 8px; padding: 5px 0; border-bottom: 1px solid #e3eaef; font-size: 13px; }
 .snapshot dt { color: var(--muted); }
 .snapshot dd { margin: 0; color: var(--ink); font-weight: 800; }
-.snapshot a, .footer a { color: var(--teal); }
-.footer { display: flex; justify-content: space-between; align-items: baseline; gap: 15px; border-top: 1px solid var(--line); padding: 18px 0 30px; }
-.footer strong { font-size: 13px; }
+.snapshot a { color: var(--teal); }
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 7px 15px;
+  margin-bottom: 20px;
+  padding: 14px 17px;
+  border: 1px solid #b0c9e0;
+  border-top: 3px solid var(--edge-accent);
+  border-radius: 10px;
+  background: #dbe9f7;
+}
+.footer strong { color: #193e60; font-size: 13px; }
 .footer p { margin-top: 4px; font-size: 11.5px; color: var(--muted); }
-.footer a { white-space: nowrap; text-decoration: none; font-size: 12px; font-weight: 800; }
+.footer a { color: #234e76; white-space: nowrap; text-decoration: none; font-size: 12px; font-weight: 800; }
 
 @media (max-width: 850px) {
   .wrap { width: calc(100% - 48px); }
@@ -441,7 +456,7 @@ button, select { cursor: pointer; }
   .meeting-layout { grid-template-columns: minmax(0, 1fr) minmax(230px, 31%); gap: 14px; }
   .decisions-card, .snapshot { padding: 16px; }
   .hero-copy { max-inline-size: min(68%, 480px); }
-  .hero-art::after { background: linear-gradient(90deg, #f7fbfc 44%, rgb(247 251 252 / 94%) 56%, rgb(247 251 252 / 64%) 71%, transparent 92%); }
+  .hero-art::after { background: linear-gradient(90deg, rgb(var(--hero-wash)) 44%, rgb(var(--hero-wash) / 94%) 56%, rgb(var(--hero-wash) / 64%) 71%, transparent 92%); }
 }
 
 @media (max-width: 650px) {
@@ -459,7 +474,7 @@ button, select { cursor: pointer; }
   .home-meeting-tools .masthead-link { font-size: 12px; }
   .hero-copy { max-inline-size: 100%; }
   .hero-art img { right: auto; left: 50%; transform: translateX(-74%); }
-  .hero-art::after { background: linear-gradient(180deg, #f7fbfc 22%, rgb(247 251 252 / 94%) 53%, rgb(247 251 252 / 85%) 64%, rgb(247 251 252 / 25%) 84%, transparent); }
+  .hero-art::after { background: linear-gradient(180deg, rgb(var(--hero-wash)) 22%, rgb(var(--hero-wash) / 94%) 53%, rgb(var(--hero-wash) / 85%) 64%, rgb(var(--hero-wash) / 25%) 84%, transparent); }
   .hero h1 { font-size: clamp(31px, 8.5vw, 49px); margin-top: 10px; }
   .hero-description { font-size: 14px; margin-top: 14px; }
   .hero-actions { margin-top: 14px; gap: 8px; }
@@ -498,12 +513,14 @@ button, select { cursor: pointer; }
   body { color: #142b3a; background: white; font-size: 10pt; }
   .wrap { width: 100%; }
   .masthead { background: white; }
+  .masthead, .home-hero { border-top: 0; }
   .masthead-inner { display: flex; min-height: 0; padding-bottom: 3mm; }
   .brand img { width: 26mm; }
   .hero-art, .hero .eyebrow span, .hero .button, .carol-jump, .masthead-link, .meeting-nav, .home-meeting-tools, .consulting-menu-banner, .section-nav, .toolbar, .sidebar, #agenda-count, .no-results, .agenda-action, .footer a, .skip { display: none !important; }
   .hero, .hero-description, .hero .eyebrow, .hero-status, .hero h1 strong { color: var(--ink); background: white; }
   .hero-inner, .home-hero .hero-inner { display: block; min-height: 0; padding-block: 4mm 2mm; }
   .home-brandline { margin-bottom: 2mm; }
+  .home-program { background: transparent; }
   .hero-copy { max-inline-size: 100%; }
   .hero h1 { font-size: 25pt; margin-top: 2mm; }
   .hero h1 br { display: none; }
@@ -527,5 +544,5 @@ button, select { cursor: pointer; }
   .running-order div { padding-block: 1mm; }
   .detail-body h3 { margin-top: 2mm; break-after: avoid; }
   .schedule-table tr, .running-order div, .bullets li, .flow { break-inside: avoid; }
-  .footer { padding: 2mm 0 0; break-inside: avoid; }
+  .footer { margin-bottom: 0; padding: 2mm 0 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: white; break-inside: avoid; }
 }
