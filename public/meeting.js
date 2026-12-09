@@ -1,5 +1,6 @@
 const items = [...document.querySelectorAll('.agenda-item')];
 const agendaGroup = 'meeting-agenda';
+const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 const search = document.querySelector('#agenda-search');
 const jump = document.querySelector('#agenda-jump');
 const count = document.querySelector('#agenda-count');
@@ -50,6 +51,17 @@ function goToMeetingSection(hash) {
 items.forEach((item) => {
   item.open = false;
   item.setAttribute('name', agendaGroup);
+
+  item.querySelector('summary').addEventListener('click', () => {
+    if (item.open) return;
+    requestAnimationFrame(() => {
+      if (!item.open || item.hidden) return;
+      item.scrollIntoView({
+        block: 'start',
+        behavior: motionPreference.matches ? 'auto' : 'smooth',
+      });
+    });
+  });
 });
 document.querySelector('.toolbar').hidden = false;
 search.addEventListener('input', filterAgenda);
@@ -126,8 +138,6 @@ const christmasCard = document.querySelector('#christmas-card');
 const fireplaceButton = document.querySelector('#fireplace-motion');
 
 if (christmasCard && fireplaceButton) {
-  const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-
   function setFireplaceMotion(playing) {
     christmasCard.dataset.motion = playing ? 'playing' : 'paused';
     fireplaceButton.textContent = playing ? '화면 일시정지' : '화면 재생';
