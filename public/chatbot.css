@@ -72,7 +72,7 @@
   border-bottom: 1px solid #d8e7e8;
   background: #e9f5f2;
 }
-.chatbot-header h2 { font-size: 19px; font-weight: 850; line-height: 1.25; letter-spacing: -.04em; }
+.chatbot-header h2 { font-size: 19px; font-weight: 900; line-height: 1.25; letter-spacing: -.04em; }
 .chatbot-header p { margin-top: 4px; color: #355969; font-size: 12px; }
 .chatbot-close {
   flex: none;
@@ -116,7 +116,7 @@
   color: #173d3a;
 }
 .chatbot-links { display: flex; flex-wrap: wrap; gap: 3px 10px; margin-top: 7px; padding: 0; list-style: none; }
-.chatbot-links a { display: inline-block; color: var(--teal); font-size: 12px; font-weight: 800; text-underline-offset: 3px; }
+.chatbot-links a { display: inline-block; color: var(--teal); font-size: 12px; font-weight: 850; text-underline-offset: 3px; }
 .chatbot-quick {
   display: flex;
   flex-wrap: wrap;
@@ -135,7 +135,7 @@
   color: var(--teal);
   text-align: left;
   font-size: 11.5px;
-  font-weight: 750;
+  font-weight: 800;
   line-height: 1.35;
 }
 .chatbot-close:hover, .chatbot-suggestions button:hover, .chatbot-reset:hover:not(:disabled) { background: #edf8f5; }
