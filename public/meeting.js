@@ -18,7 +18,8 @@ function filterAgenda() {
 }
 
 function openAgenda(id, focus = false) {
-  const item = items.find((entry) => entry.id === id);
+  const target = document.getElementById(id);
+  const item = target?.closest('.agenda-item');
   if (!item) return;
   if (item.hidden) {
     search.value = '';
@@ -26,7 +27,7 @@ function openAgenda(id, focus = false) {
   }
   item.open = true;
   if (focus) item.querySelector('summary').focus({ preventScroll: true });
-  item.scrollIntoView({ block: 'start' });
+  target.scrollIntoView({ block: 'start' });
 }
 
 items.forEach((item) => { item.open = false; });
@@ -42,7 +43,7 @@ jump.addEventListener('change', () => {
 
 document.querySelectorAll('a[href^="#"]').forEach((link) => {
   const target = link.hash.slice(1);
-  if (!items.some((item) => item.id === target)) return;
+  if (!document.getElementById(target)?.closest('.agenda-item')) return;
   link.addEventListener('click', (event) => {
     if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
